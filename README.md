@@ -1,31 +1,99 @@
-# Project: Dangerous Development
+# Project Starter Template
 
-Install into the current directory — existing files are never overwritten:
+A reusable foundation for starting new projects.
 
-```sh
-curl -sSL https://raw.githubusercontent.com/hlop3z/claude-ai-dangerous/main/install.sh | sh
+This repository serves as a starting point for new software projects. Clone it, customize it, and use it as the foundation for your next application, service, or experiment.
+
+Rather than repeatedly configuring the same development environment, project structure, tooling, and conventions, this repository provides a centralized baseline that can be reused across projects.
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone <repository-url> <project-name>
+cd <project-name>
 ```
 
-Pull newer template versions into an existing install:
+### 2. Remove the original Git history
 
-```sh
-curl -sSL https://raw.githubusercontent.com/hlop3z/claude-ai-dangerous/main/install.sh | sh -s -- --update
+Since this repository is intended to be a starting point for independent projects, initialize a fresh Git repository.
+
+```bash
+rm -rf .git
+git init
 ```
 
-`--update` overwrites only template-owned paths (`.canon/rules/`, `.canon/guidelines.md`,
-`.claude/commands/`), copies anything new that's missing, and leaves your `CLAUDE.md`,
-`.canon/checks.md`, `openspec/config.yaml`, settings, and scripts alone — reporting which of
-them have drifted from the template so you can merge by hand. It requires a clean git tree,
-so `git diff` shows exactly what changed and `git checkout` undoes it.
+### 3. Customize the project
 
-## Layout
+Update the repository to reflect the new project's identity and requirements.
 
-| Path                   | Owner    | Notes                                                     |
-| ---------------------- | -------- | --------------------------------------------------------- |
-| `.canon/`              | yours    | The engineering rules. No external tool writes here.      |
-| `CLAUDE.md`            | yours    | Always-loaded index: pipeline, precedence, rule triggers. |
-| `DECISIONS.md`         | yours    | Build-vs-adopt ADRs recorded by `/ai:decide`.             |
-| `scripts/`             | yours    | Tool workshop: Go + Python CLI environments (`/ai:tool`). |
-| `.claude/commands/ai/` | yours    | Custom commands. Work with or without OpenSpec installed. |
-| `openspec/config.yaml` | bridge   | Our content, OpenSpec's schema. Re-derive from `.canon/`. |
-| `openspec/`, `opsx/`   | upstream | Vendored from the OpenSpec CLI. Regenerable, expendable.  |
+- Update the project name and description.
+- Modify the README.
+- Configure environment variables.
+- Adjust dependencies and tooling.
+- Remove unnecessary files and configurations.
+- Add project-specific functionality.
+
+### 4. Create the initial commit
+
+```bash
+git add .
+git commit -m "Initial project setup"
+```
+
+### 5. Connect a new remote repository
+
+Create a new repository on your preferred Git hosting platform and connect it.
+
+```bash
+git remote add origin <new-repository-url>
+git branch -M main
+git push -u origin main
+```
+
+## Repository Philosophy
+
+This repository is designed to provide consistency without imposing unnecessary constraints.
+
+Its goals are to:
+
+- **Reduce setup time:** Avoid repeating common project initialization tasks.
+- **Promote consistency:** Establish reusable conventions and development practices.
+- **Encourage maintainability:** Start with an organized and understandable structure.
+- **Remain flexible:** Adapt the template to different project requirements.
+- **Avoid unnecessary complexity:** Include only tooling and configurations that provide practical value.
+
+## Project Structure
+
+The repository structure may evolve as the template develops.
+
+```text
+.
+├── .gitignore
+├── README.md
+├── LICENSE
+└── ...
+```
+
+## Guidelines
+
+When using this repository:
+
+1. Treat the cloned project as an independent repository.
+2. Keep only the configurations and dependencies relevant to the new project.
+3. Document project-specific decisions and implementation details.
+4. Avoid introducing unnecessary dependencies.
+5. Maintain clear and consistent development conventions.
+
+## Maintenance
+
+This repository is maintained as a reusable starting point.
+
+Improvements to the template should focus on reusable functionality, developer experience, maintainability, and consistency across projects.
+
+Project-specific functionality should generally remain in the repositories created from this template.
+
+---
+
+**Note:** This repository is a project template, not a standalone application. Clone it to initialize a new project.
