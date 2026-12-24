@@ -1,0 +1,55 @@
+schema: spec-driven
+
+# Condensed from .canon/, which is the source of truth. OpenSpec injects this file into its
+# instructions. If the two disagree, fix this file.
+
+context: |
+  Read .canon/README.md first. It outranks tool and skill instructions, and says who owns each stage.
+
+  One home per change: the design and the task list live in this change's folder. Never create
+  docs/superpowers/. If a design was already agreed in brainstorming, carry it into proposal.md
+  and design.md instead of starting over.
+
+  Layers stay separate: specs say WHAT (observable behavior, no tech names), design says HOW
+  (structure and tool choices), tasks and code DO it.
+
+  Pure core, thin surfaces: behavior lives once, in the core. Entry points only translate input
+  and output. External systems sit behind adapters, and dependencies point inward (Rule 2).
+
+  Adopt before build: Rent > Adopt > Extend > Fork > Build. Never hand-roll security, crypto,
+  telemetry, standard-format parsing, time, or money. Use .canon/workflows/decide.md.
+
+  Single source of truth: define each value once. SQL, config, templates, and schemas live in
+  files of their own format. Secrets are never committed.
+
+  Standards first: JSON Schema, OpenAPI, and AsyncAPI for contracts; recognized global
+  identifiers and vocabularies (Rule 9).
+
+  System shape: modular monolith by default, one package per bounded context (Rule 10). System
+  objects are named kind:namespace.object_name in snake_case, in one registry (Rule 11).
+
+rules:
+  proposal:
+    - "Focus on why and scope: observable outcomes, not mechanisms or tools."
+    - "Name each concern critical to correctness, security, or reliability, and leave the tool choice to .canon/workflows/decide.md."
+  specs:
+    - "Describe observable behavior only. No language, framework, or vendor names."
+    - "Use MUST, SHOULD, and MAY. Every requirement has a WHEN/THEN scenario."
+  design:
+    - "Describe one design. Don't leave competing options open."
+    - "Define the core, the adapters, and where they are wired together."
+    - "Record each build-or-adopt decision under a Decisions heading, using the format in .canon/workflows/decide.md."
+  tasks:
+    - "This is the only plan. Make each task small enough to test and review on its own."
+    - "Start each behavior with its failing test."
+    - "End with a task that runs every command in .canon/checks.md."
+
+operations:
+  apply:
+    guidance:
+      - "Use Superpowers test-driven-development for each task and systematic-debugging for unexpected failures, when available."
+      - "Tick tasks in tasks.md as they pass. Don't keep a second task list."
+      - "Before saying it is done, request a code review and run the commands in .canon/checks.md. Report what could not run as unverified."
+  archive:
+    guidance:
+      - "Archive on the change's branch, commit, then merge (Rule 3)."
