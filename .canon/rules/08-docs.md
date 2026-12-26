@@ -1,18 +1,10 @@
-# Rule 8 — Documentation is part of the implementation
+# Rule 8: Docs are part of the change
 
-**Trigger:** any change to architecture, data flow, public APIs, domain boundaries, deployment
-topology, or a significant workflow.
+**Trigger:** architecture, a public API, data flow, deployment, or a major workflow changed.
 
-Documentation that contradicts the implementation is a **defect**, with the same severity as a
-failing test. It is worse than absent documentation, because it is trusted.
-
-## Do
-
-- Update the relevant docs and diagrams **in the same logical change set** — the same branch
-  and merge. It may be its own `docs:` commit (Rule 3), but it does not slip to "later".
-- During Rule 6 validation, verify the docs still describe the system accurately.
-- If a doc genuinely cannot be updated in the same change set, leave an explicit tracked TODO
-  **and say so in the report**. Never silently.
-
-Which doc, and where it lives, follows the routing table in `.canon/README.md` and the document
-taxonomy in `.canon/guidelines.md`. Diagrams follow Rule 1.
+- Update the docs in the same branch and merge. A doc that contradicts the code is a defect.
+- If one can't be updated now, leave a tracked TODO and say so in your report.
+- Explain architecture with a Mermaid diagram when it is clearer than prose. Keep diagrams in
+  `docs/architecture/`, or in the README of a small project.
+- Diagrams show the system as it is now. Label anything else "proposed". One concern each, and
+  check that it renders.

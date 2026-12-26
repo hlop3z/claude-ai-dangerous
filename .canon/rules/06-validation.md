@@ -1,27 +1,9 @@
-# Rule 6 — Validate before claiming done
+# Rule 6: Validate before claiming done
 
-**Trigger:** before considering any operation complete.
+**Trigger:** you are about to say something is finished.
 
-Run everything applicable to this repository. The canonical commands are in
-`.canon/checks.md` — use those exact commands, and add any that are missing once discovered.
-
-- [ ] Formatter
-- [ ] Linter
-- [ ] Type checker
-- [ ] Unit tests
-- [ ] Integration tests
-- [ ] Build / compilation
-- [ ] Inspect the final `git diff`
-- [ ] Verify generated artifacts are correct, or correctly ignored
-- [ ] Confirm architecture docs and diagrams still match the code (Rule 8)
-
-## Honesty
-
-- A check that **cannot** run — missing tooling, no network, no database — is reported as
-  **unverified**, by name. Never imply it passed.
-- Never claim completion from "no git conflicts" or "the files were written". Neither is
-  evidence that anything works.
-- A failing check gets fixed or reported. Never buried, never softened.
-
-State what you actually ran. "Tests pass" when you ran the formatter is a false report, and it
-is the most expensive kind of error here — every later decision inherits it.
+- Run every command in `.canon/checks.md`, exactly as written. Add any that are missing.
+- Read the final `git diff`, and confirm the docs still match the code (Rule 8).
+- Fix or report a failing check. Never bury or soften it.
+- Report a check that could not run as **unverified**, by name.
+- Say what you actually ran. "Tests pass" when only the formatter ran is a false report.

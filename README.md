@@ -13,7 +13,16 @@ that help you do it, and each has one job:
 | [Superpowers](https://github.com/obra/superpowers) | how work is done: brainstorming, testing, debugging, review |
 
 Use neither, one, or both. With both, there is still one design and one task list per change.
-See [how the parts fit together](docs/architecture/overview.md).
+
+```mermaid
+flowchart TD
+    Agent[AI agent] --> Entry[AGENTS.md]
+    Entry --> Core["Canon: rules, stages, record locations"]
+    Entry --> O["OpenSpec integration: records"]
+    Entry --> S["Superpowers integration: methods"]
+    O -->|replaces default locations| Core
+    S -->|writes to the locations in effect| Core
+```
 
 ## Install
 
@@ -56,6 +65,8 @@ git diff
 This refreshes the canon and the integrations you already have. If your project was set up
 before integrations existed, add `--with openspec,superpowers` once to keep using those tools.
 
+The update never deletes files. It lists retired rules that you can delete yourself.
+
 To remove an integration, delete its file from `.canon/integrations/`.
 
 ## What gets installed
@@ -65,9 +76,8 @@ To remove an integration, delete its file from `.canon/integrations/`.
 | `.canon/README.md`     | Precedence, stages, and where records go    | replaced                      |
 | `.canon/rules/`        | The numbered rules                          | replaced; your own rules stay |
 | `.canon/workflows/`    | Procedures, such as build or adopt          | replaced; your own files stay |
-| `.canon/guidelines.md` | Reference the rules cite                    | replaced                      |
 | `.canon/integrations/` | The integrations you asked for              | replaced; your own files stay |
 | `AGENTS.md`            | Entry point, with an index of the rules     | only the marked block         |
 | `CLAUDE.md`            | Points Claude Code to `AGENTS.md`           | kept                          |
 | `.canon/checks.md`     | Your validation commands                    | kept                          |
-| `openspec/config.yaml` | Condensed canon; only with OpenSpec         | kept                          |
+| `openspec/config.yaml` | Points OpenSpec to the canon; only with it  | kept                          |

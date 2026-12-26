@@ -1,43 +1,19 @@
-# Rule 2 — Pure core, adapters at the boundaries
+# Rule 2: Pure core, adapters at the edges
 
-**Trigger:** writing or restructuring any code that touches a framework, network, database,
-filesystem, queue, or external API — and any change to what lives in the core.
+**Trigger:** code touches a framework, network, database, filesystem, queue, or external API, or
+you are starting a system.
 
-**The dependency rule:** dependencies point inward. Infrastructure may depend on the core; the
-core must never depend on infrastructure.
+Dependencies point inward: infrastructure may depend on the core, never the reverse.
 
-## The core must be
+- **Keep the core free** of framework, database, and I/O imports. Inject the clock, randomness,
+  and IDs. It must be testable with no infrastructure running.
+- **Reach outside through a port:** define the interface in the core, implement it in an adapter,
+  and wire them together in one place.
+- **Keep entry points thin.** A CLI, UI, or API translates requests and responses. It holds no
+  business logic.
+- **Map at the adapter.** Database and driver objects never reach the core.
+- **Default to a modular monolith:** one deployable, one package per business area. Use
+  microservices only when the user asks for them.
 
-- **Framework-free** — no HTTP, GraphQL, ORM, queue, filesystem, cloud SDK, or config-loading
-  imports.
-- **Deterministic where practical** — clock, randomness, and IDs injected through interfaces.
-- **Testable with zero infrastructure running.**
-- **Composable** — behavior lives once, as small units that snap together.
-
-## Boundaries use ports and adapters
-
-| External concern           | Adapter type                                    | Lives in                |
-| -------------------------- | ----------------------------------------------- | ----------------------- |
-| HTTP / GraphQL handlers    | application adapter                             | `adapters/controllers`  |
-| Database access            | infrastructure adapter implementing a repo port | `adapters/repositories` |
-| External APIs              | integration adapter                             | `adapters/gateways`     |
-| Message queues             | messaging adapter                               | `adapters/messaging`    |
-| Filesystem / cloud storage | storage adapter                                 | `adapters/storage`      |
-
-Paths are the default shape; use the project's equivalent layout where one already exists.
-
-## Do
-
-- When the core needs an external capability, define a **port** (interface) in the core and
-  inject the adapter implementation at composition time.
-- Keep entry points thin: every surface (CLI, GUI, API) translates transport ↔ use-case request
-  and response only. No business logic, branching, or state of its own.
-- Map at the adapter — ORM and driver objects never reach the core as entities.
-
-## Don't
-
-- Don't impose the full pattern on trivial glue or simple CRUD scripts where it is pure
-  ceremony. **But** framework types never leak into existing core modules, however small the
-  change.
-
-Artifact-layer separation (WHAT / HOW / DO) is a different axis — see `.canon/guidelines.md`.
+Don't force the full pattern on a small script. But never let framework types into a core that
+already exists.

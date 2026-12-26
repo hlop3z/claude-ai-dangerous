@@ -1,48 +1,31 @@
-# Rule 3 — Commit in logical batches (Conventional Commits)
+# Rule 3: Commit by intent, review every merge
 
-**Trigger:** after any task that creates or significantly modifies files.
+**Trigger:** finishing a task that changes several files, or merging a branch.
 
-Do the whole cycle unprompted — the user tracks progress through branches, not by running git.
+Do the whole cycle unprompted, on one branch per change:
 
-## Branch and merge order per change
+implement → **commit** → record lasting behavior and archive the change → **commit** →
+**merge into `main`** → clean up.
 
-Work happens on a per-change branch so each change is trackable:
+## Commit
 
-implement → **commit** the implementation → record lasting behavior and archive the change →
-**commit** those records → **merge the branch into `main`**.
+- Read the full diff first. Never commit blind.
+- One coherent change per commit, in a working state. Use Conventional Commits (`feat`, `fix`,
+  `refactor`, `docs`, `test`, `build`, `ci`, `perf`, `chore`).
+- **No AI attribution**, in commits, merges, or pull requests: no `Co-Authored-By`, no
+  "Generated with". The author is the user.
 
-Fold into `main` only after archive. Merging is a review, not a text operation — Rule 4.
+## Merge
 
-## Before committing
+A merge without conflicts is not proof of a correct one, and you are the reviewer.
 
-1. Review the full diff (`git status` + `git diff`). **Never commit blind.**
-2. Split changes into commits by coherent intent — stage per-path or with `git add -p` as needed.
-3. Use Conventional Commit types: `feat`, `fix`, `refactor`, `docs`, `test`, `build`, `ci`,
-   `perf`, `chore`.
+- Understand what each branch intended, not just where they conflict.
+- Look for changes that work alone but break together, such as a rename on one side and a new
+  caller on the other.
+- If both sides solve the same problem, keep the stronger one and delete the other.
+- Run every check (Rule 6) **on the merged result**.
 
-## Each commit must
+## Clean up
 
-- Represent one coherent change, understandable on its own from its message.
-- Not mix unrelated concerns.
-- Leave the repository in a valid (building, ideally passing) state wherever practical.
-
-Example sequence for one feature:
-
-```
-feat: add user authentication flow
-test: add authentication integration tests
-refactor: extract authentication provider adapter
-docs: document authentication architecture
-```
-
-Prefer several small meaningful commits over one "misc changes" commit. Never let large
-unrelated changes accumulate uncommitted across tasks.
-
-## Attribution — never
-
-Commits carry the user's account only. Do **not** add `Co-Authored-By:` trailers, a
-"Generated with <tool>" line, or any other attribution — not on commits, not on merges,
-not in PR bodies. Author = the user, full stop.
-
-Keep the message about the change itself: no marketing, no self-congratulation, no restating
-the diff line by line.
+Delete what the merge replaced: old implementations, unused dependencies, dead files, temporary
+shims, and leftover conflict markers. Git history is the history.
