@@ -1,0 +1,22 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      # The same commands as .canon/checks.md.
+      - name: Core separation
+        run: sh scripts/check-core.sh
+      - name: Installer tests
+        if: ${{ !cancelled() }}
+        run: sh scripts/test-install.sh
