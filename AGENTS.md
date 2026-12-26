@@ -15,6 +15,8 @@ direct request outranks them. When a tool or skill conflicts, follow this and sa
 | **Normal** | a clear feature or bug                                                                     | Give the design in a few lines in chat and continue. Test first, review the diff, check, report. |
 | **Large**  | a public contract, stored data, security, or the architecture changes, or scope is unclear | Read [`.canon/README.md`](.canon/README.md) and follow every stage.                              |
 
+**Test first** means: write the test, run it, and see it fail, before you write the code.
+
 Small and normal changes need no change folder, design document, or design approval, even if a
 tool or skill asks for one. Stop for the user only when a choice is really theirs. If a change
 grows, move it up a size and say so.
