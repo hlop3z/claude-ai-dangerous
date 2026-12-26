@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 LOGS="$(mktemp -d)"
 trap 'rm -rf "$LOGS"' EXIT
 
-CHECKS="check-core test-install check-markdown"
+CHECKS="check-core test-core test-install check-shell check-markdown"
 for name in $CHECKS; do
   (
     status=0
@@ -23,4 +23,8 @@ for name in $CHECKS; do
   [ "$(cat "$LOGS/$name.status")" = 0 ] || FAILED="$FAILED $name"
 done
 [ -z "$FAILED" ] || { echo "FAILED:$FAILED"; exit 1; }
-echo "all checks passed"
+if grep -qh '^unverified:' "$LOGS"/*; then
+  echo "checks passed, except those marked unverified above"
+else
+  echo "all checks passed"
+fi
