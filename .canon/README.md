@@ -27,7 +27,7 @@ integration names a command or skill for that stage.
 | Implement | tested code, with each task ticked as it passes                                 |
 | Review    | findings, fixed in the same change                                              |
 | Verify    | results of the commands in [`checks.md`](checks.md) (Rule 6)                    |
-| Close     | lasting behavior recorded, the change archived, then merged (Rules 3 to 5)      |
+| Close     | lasting behavior recorded, the change archived, then merged (Rule 3)            |
 
 Every change has one design and one task list, in one folder.
 
@@ -44,7 +44,7 @@ and report. Use every stage when behavior, a contract, or the architecture chang
 | Closed changes                       | `docs/changes/archive/`                                      |
 | Lasting required behavior            | `docs/specs/`                                                |
 | A decision and its reason            | the change's `design.md`, or `DECISIONS.md` outside a change |
-| The shape of the system              | a diagram in `docs/architecture/` (Rule 1)                   |
+| The shape of the system              | a diagram in `docs/architecture/` (Rule 8)                   |
 | A rule about how we work             | `.canon/rules/`                                              |
 | A validation command                 | `.canon/checks.md`                                           |
 | Something the code already says      | nowhere; leave it in the code                                |
@@ -78,10 +78,9 @@ An integration never mentions another one. What they share belongs here.
   `AGENTS.md`, which loads every session.
 - **`workflows/`**: step-by-step procedures any agent can follow.
 - **`integrations/`**: one file for each optional tool this project uses.
-- **`guidelines.md`**: the reference the rules cite.
 - **`checks.md`**: this project's validation commands.
 
 ## Changing the canon
 
 A rule earns its place by changing behavior; delete one that never applies. Rules are cited by
-number, so add new ones at the end and never renumber.
+number, so add new ones at the end and never renumber or reuse a number. Gaps are retired rules.

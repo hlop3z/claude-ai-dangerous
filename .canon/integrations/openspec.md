@@ -23,5 +23,5 @@ If OpenSpec is not available, write the same files by hand in these folders.
 
 ## Overrides
 
-None. `openspec/config.yaml` is a condensed copy of the canon that OpenSpec adds to its
-instructions. If the two disagree, the canon is right: fix the config.
+None. OpenSpec adds `openspec/config.yaml` to its instructions. It points to the canon; if the two
+disagree, the canon is right: fix the config.

@@ -73,6 +73,8 @@ case_update() {
   echo "my own check" >>"$P/.canon/checks.md"
   echo "my own instruction" >>"$P/AGENTS.md"
   echo "my own rule" >"$P/.canon/rules/99-mine.md"
+  echo "old rule" >"$P/.canon/rules/11-object-registry.md"
+  echo "old reference" >"$P/.canon/guidelines.md"
   check "update: refused with uncommitted files" refuses --update
   commit "install"
   for file in .canon/README.md $OPENSPEC $SUPERPOWERS templates/checks.md; do
@@ -89,6 +91,9 @@ case_update() {
   check "update: keeps your checks" contains .canon/checks.md "my own check"
   check "update: keeps your rule" contains .canon/rules/99-mine.md "my own rule"
   commit "update"
+  check "update: names a retired rule" printed "retired, safe to delete if you don't use it: .canon/rules/11-object-registry.md"
+  check "update: names the retired reference" printed "retired, safe to delete if you don't use it: .canon/guidelines.md"
+  check "update: keeps retired files" has .canon/rules/11-object-registry.md
   check "update: can add an integration" install --update --with openspec
   check "update: added it" has $OPENSPEC
 }
