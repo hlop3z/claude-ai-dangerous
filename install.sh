@@ -48,7 +48,7 @@ EOF
 while [ $# -gt 0 ]; do
   case "$1" in
     --with)
-      [ $# -ge 2 ] && [ -n "$2" ] || die "--with needs a name, such as --with openspec"
+      if [ $# -lt 2 ] || [ -z "$2" ]; then die "--with needs a name, such as --with openspec"; fi
       WITH="$WITH $(echo "$2" | tr ',' ' ')"
       shift
       ;;

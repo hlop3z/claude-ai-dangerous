@@ -26,9 +26,10 @@ contains() { grep -qF -- "$2" "$P/$1"; }
 printed() { grep -qF -- "$1" "$OUT"; }
 install() { (cd "$P" && sh "$KIT/install.sh" "$@") >"$OUT" 2>&1; }
 refuses() { ! install "$@"; }
+# commit <message> [<repository>]
 commit() {
-  git -C "$P" add -A 2>/dev/null
-  git -C "$P" -c user.name=test -c user.email=test@example.invalid commit -qm "$1"
+  git -C "${2:-$P}" add -A 2>/dev/null
+  git -C "${2:-$P}" -c user.name=test -c user.email=test@example.invalid commit -qm "$1"
 }
 
 case_core() {
@@ -121,7 +122,7 @@ case_piped() {
   commit "a project with its own install.sh"
   echo "toolkit change" >>"$KIT/.canon/README.md"
   git -C "$KIT" init -q
-  (P="$KIT"; commit "toolkit")
+  commit "toolkit" "$KIT"
   url="file://$(cd "$KIT" && { pwd -W 2>/dev/null || pwd; })"
   piped() {
     (
