@@ -137,6 +137,28 @@ case_piped() {
   check "piped: keeps the project's install.sh" contains install.sh "echo mine"
 }
 
+case_version() {
+  check "version: installs from a copy without git" install
+  check "version: says it is unknown" contains .canon/VERSION "unknown"
+  git -C "$KIT" init -q
+  commit "toolkit" "$KIT"
+  first="$(git -C "$KIT" rev-parse HEAD)"
+  commit "installed"
+  check "version: update runs" install --update
+  check "version: update records the toolkit's commit" contains .canon/VERSION "$first"
+  commit "updated"
+  echo "toolkit change" >>"$KIT/.canon/README.md"
+  commit "newer toolkit" "$KIT"
+  check "version: adding an integration runs" install --with openspec
+  check "version: stays, because the other files did" contains .canon/VERSION "$first"
+  rm "$P/.canon/VERSION"
+  check "version: older project, no update" install
+  check "version: isn't guessed for older files" lacks .canon/VERSION
+  echo "not committed" >>"$KIT/.canon/README.md"
+  check "version: update from an edited toolkit" install --update --force
+  check "version: says it was edited" contains .canon/VERSION "modified"
+}
+
 case_prune() {
   install || true
   echo "old rule" >"$P/.canon/rules/06-validation.md"
@@ -192,7 +214,7 @@ case_format() {
   check "format: AGENTS.md block opts out of Prettier" contains AGENTS.md "<!-- prettier-ignore-start -->"
 }
 
-CASES="format core openspec superpowers both unknown update existing piped prune"
+CASES="format core openspec superpowers both unknown update existing piped prune version"
 
 run_case() {
   FAILED=0

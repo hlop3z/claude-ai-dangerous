@@ -112,6 +112,18 @@ if [ -f "$AGENTS" ]; then
   esac
 fi
 
+# Record the version only when every toolkit file is about to match it.
+RECORD=$UPDATE
+[ -e "$DEST/.canon/README.md" ] || RECORD=1
+
+# The toolkit's commit and its date.
+version() {
+  if [ ! -e "$SRC/.git" ]; then echo "unknown"; return; fi
+  edited=""
+  [ -z "$(git -C "$SRC" status --porcelain)" ] || edited=" modified"
+  echo "$(git -C "$SRC" log -1 --format='%H %cs')$edited"
+}
+
 copy() {
   mkdir -p "$(dirname "$DEST/$1")"
   cp "$(source_of "$1")" "$DEST/$1"
@@ -155,6 +167,14 @@ for path in $MANAGED; do
     [ -e "$SRC/$file" ] || is_retired "$file" || log "not from the toolkit, kept: $file"
   done
 done
+
+if [ "$RECORD" = 1 ]; then
+  version >"$WORK/version"
+  if ! cmp -s "$WORK/version" "$DEST/.canon/VERSION"; then
+    cp "$WORK/version" "$DEST/.canon/VERSION"
+    log "recorded version $(cat "$WORK/version")"
+  fi
+fi
 
 RETIRED_LEFT=0
 for file in $RETIRED; do

@@ -70,6 +70,9 @@ The update lists rules the toolkit has retired. Agents keep following them while
 delete the ones you don't use. To delete them all, use `--update --prune`. It keeps any file that git
 couldn't restore.
 
+`.canon/VERSION` holds the toolkit commit and date your project has. Compare it with the
+[latest commits](https://github.com/hlop3z/claude-ai-dangerous/commits/main) to see if you are behind.
+
 To remove an integration, delete its file from `.canon/integrations/`.
 
 ## What gets installed
@@ -81,6 +84,7 @@ To remove an integration, delete its file from `.canon/integrations/`.
 | `.canon/workflows/`    | Procedures, such as build or adopt             | replaced; your own files stay |
 | `.canon/scripts/`      | Markdown formatter (Prettier; needs Node.js)   | replaced; your own files stay |
 | `.canon/integrations/` | The integrations you asked for                 | replaced; your own files stay |
+| `.canon/VERSION`       | The toolkit commit you have                    | replaced                      |
 | `AGENTS.md`            | Sizing, the everyday rules, and an index       | only the marked block         |
 | `CLAUDE.md`            | Points Claude Code to `AGENTS.md`              | kept                          |
 | `.canon/checks.md`     | Your validation command                        | kept                          |
