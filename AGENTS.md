@@ -31,6 +31,9 @@ grows, move it up a size and say so.
 - **Rule 8, keep docs true:** update docs and diagrams in the same change as the architecture, API,
   or workflow they describe. If you can't, leave a tracked TODO and report it. After writing Markdown,
   run `sh .canon/scripts/format-markdown.sh`; it formats only the files you changed.
+- **Rule 12, build only what was asked:** before writing new code, use what the project, the language,
+  or the platform already has. When you think of an extra option, command, or file, don't build it:
+  name it in your report. Never cut input checks, error handling, security, or tests to save lines.
 
 ### Open when it applies
 
