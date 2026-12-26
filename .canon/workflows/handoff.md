@@ -10,7 +10,8 @@ work. It is a snapshot, not a log, and nothing lasting lives only there.
 1. **Keep it out of git.** `.gitignore` needs the line `/docs/HANDOFF.md`. Add it if it is missing. If
    there is a bare `HANDOFF.md` line, replace it: where git ignores case, it hides this workflow too.
 2. **Move lasting facts to their home first:** decisions to the change's `design.md` or
-   `docs/DECISIONS.md`, and open tasks to `tasks.md`.
+   `docs/DECISIONS.md`, and open tasks to the change's `tasks.md`. With no change folder, open tasks
+   stay in the handoff; don't create a `tasks.md` for them.
 3. **Replace the whole file.** Never append. Link to what is recorded elsewhere instead of copying it,
    leave out secrets, and write only what happened:
 
