@@ -27,8 +27,8 @@ these, decide which tool, not whether to use one.
 3. **Present at most three**, one line of trade-offs each, and recommend one. Weigh fit,
    maintenance, security history, and upkeep, not just the first build.
 4. **Wait for the user to choose.** Until then the decision is `draft`.
-5. **Record it** under `## Decisions` in the change's `design.md`, or in `DECISIONS.md` when there
-   is no change folder:
+5. **Record it** under `## Decisions` in the change's `design.md`, or in `docs/DECISIONS.md` when
+   there is no change folder. If the project has one in its root, move it there:
 
    ```markdown
    ### Decision: <concern>: <Rent|Adopt|Extend|Fork|Build> <tool or "hand-written">

@@ -10,10 +10,13 @@ trap 'rm -rf "$TMP"' EXIT
 make_kit() {
   mkdir -p "$KIT"
   cp -R "$ROOT/.canon" "$ROOT/templates" "$ROOT/AGENTS.md" "$ROOT/CLAUDE.md" "$ROOT/install.sh" "$KIT/"
+  mkdir -p "$KIT/.claude/commands"
+  cp -R "$ROOT/.claude/commands/ai" "$KIT/.claude/commands/"
 }
 
 OPENSPEC=.canon/integrations/openspec.md
 SUPERPOWERS=.canon/integrations/superpowers.md
+HANDOFF=.claude/commands/ai/handoff.md
 # The one definition of the address is in install.sh.
 REPO_URL="$(sed -n 's/^REPO_URL="\(.*\)"$/\1/p' "$ROOT/install.sh")"
 
@@ -38,6 +41,8 @@ case_core() {
   check "core: installs" install
   check "core: has the canon" has .canon/README.md
   check "core: checks come from the template" cmp -s "$KIT/templates/checks.md" "$P/.canon/checks.md"
+  check "core: has the handoff workflow" has .canon/workflows/handoff.md
+  check "core: Claude Code's handoff command points to it" contains $HANDOFF "@.canon/workflows/handoff.md"
   check "core: no openspec integration" lacks $OPENSPEC
   check "core: no superpowers integration" lacks $SUPERPOWERS
   check "core: no openspec folder" lacks openspec
@@ -77,6 +82,9 @@ case_update() {
   echo "my own check" >>"$P/.canon/checks.md"
   echo "my own instruction" >>"$P/AGENTS.md"
   echo "my own rule" >"$P/.canon/rules/99-mine.md"
+  mkdir -p "$P/.claude/commands/ai"
+  echo "old command" >"$P/$HANDOFF"
+  echo "my own command" >"$P/.claude/commands/ai/mine.md"
   echo "old rule" >"$P/.canon/rules/11-object-registry.md"
   echo "moved rule" >"$P/.canon/rules/06-validation.md"
   echo "old reference" >"$P/.canon/guidelines.md"
@@ -92,6 +100,8 @@ case_update() {
   check "update: refreshes the installed integration" contains $SUPERPOWERS "toolkit change"
   check "update: adds no other integration" lacks $OPENSPEC
   check "update: refreshes the AGENTS.md block" contains AGENTS.md "here, changed"
+  check "update: replaces an old handoff command" cmp -s "$KIT/$HANDOFF" "$P/$HANDOFF"
+  check "update: keeps your command" contains .claude/commands/ai/mine.md "my own command"
   check "update: keeps your instructions" contains AGENTS.md "my own instruction"
   check "update: keeps your checks" contains .canon/checks.md "my own check"
   check "update: keeps your rule" contains .canon/rules/99-mine.md "my own rule"

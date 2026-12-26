@@ -283,6 +283,6 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 # ============================================
 .ai_notes/
 
-# Session snapshot written by /ai:handoff — a private resume note, never canonical.
-HANDOFF.md
+# A private note for the next session. Anchored, because a bare name also hides handoff.md on Windows.
+/docs/HANDOFF.md
 

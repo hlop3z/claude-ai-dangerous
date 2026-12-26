@@ -75,19 +75,25 @@ couldn't restore.
 
 To remove an integration, delete its file from `.canon/integrations/`.
 
+## Hand off work
+
+To stop partway and continue in another session or agent, ask for a handoff, or type `/ai:handoff` in
+Claude Code. The agent writes `docs/HANDOFF.md`, which git ignores, and the next session starts from it.
+
 ## What gets installed
 
-| File                   | Purpose                                        | On update                     |
-| ---------------------- | ---------------------------------------------- | ----------------------------- |
-| `.canon/README.md`     | Stages and record locations, for large changes | replaced                      |
-| `.canon/rules/`        | Rules that apply only sometimes                | replaced; your own rules stay |
-| `.canon/workflows/`    | Procedures, such as build or adopt             | replaced; your own files stay |
-| `.canon/scripts/`      | Markdown formatter (Prettier; needs Node.js)   | replaced; your own files stay |
-| `.canon/integrations/` | The integrations you asked for                 | replaced; your own files stay |
-| `.canon/VERSION`       | The toolkit commit you have                    | replaced                      |
-| `AGENTS.md`            | Sizing, the everyday rules, and an index       | only the marked block         |
-| `CLAUDE.md`            | Points Claude Code to `AGENTS.md`              | kept                          |
-| `.canon/checks.md`     | Your validation command                        | kept                          |
-| `openspec/config.yaml` | Points OpenSpec to the canon; only with it     | kept                          |
+| File                             | Purpose                                        | On update                     |
+| -------------------------------- | ---------------------------------------------- | ----------------------------- |
+| `.canon/README.md`               | Stages and record locations, for large changes | replaced                      |
+| `.canon/rules/`                  | Rules that apply only sometimes                | replaced; your own rules stay |
+| `.canon/workflows/`              | Procedures, such as handoff, or build or adopt | replaced; your own files stay |
+| `.canon/scripts/`                | Markdown formatter (Prettier; needs Node.js)   | replaced; your own files stay |
+| `.canon/integrations/`           | The integrations you asked for                 | replaced; your own files stay |
+| `.canon/VERSION`                 | The toolkit commit you have                    | replaced                      |
+| `.claude/commands/ai/handoff.md` | Claude Code's `/ai:handoff`                    | replaced                      |
+| `AGENTS.md`                      | Sizing, the everyday rules, and an index       | only the marked block         |
+| `CLAUDE.md`                      | Points Claude Code to `AGENTS.md`              | kept                          |
+| `.canon/checks.md`               | Your validation command                        | kept                          |
+| `openspec/config.yaml`           | Points OpenSpec to the canon; only with it     | kept                          |
 
 To change the canon or add an integration, see [`docs/authoring.md`](docs/authoring.md).

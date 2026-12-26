@@ -29,7 +29,7 @@ Every change has one design and one task list, in one folder.
 | The change folder               | `docs/changes/<name>/`                                             |
 | Closed changes                  | `docs/changes/archive/`                                            |
 | Lasting required behavior       | `docs/specs/`                                                      |
-| A decision and its reason       | the change's `design.md`, or `DECISIONS.md` outside a change       |
+| A decision and its reason       | the change's `design.md`, or `docs/DECISIONS.md` outside a change  |
 | The shape of the system         | a Mermaid diagram in `docs/architecture/`, showing it as it is now |
 | Something the code already says | nowhere; leave it in the code                                      |
 
