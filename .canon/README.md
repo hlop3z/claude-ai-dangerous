@@ -1,78 +1,85 @@
 # The Canon
 
-The rules this project lives by, and the bridge between the tools that help build it. It is
-plain Markdown, owned here, and independent of any AI tool.
+The rules this project lives by. It is plain Markdown, owned here, and complete on its own.
+Optional tools plug in through [`integrations/`](integrations/), and the canon never depends on
+them.
 
 ## Precedence
 
 1. The user's direct request.
-2. **`.canon/`**.
-3. OpenSpec and Superpowers instructions.
+2. **The canon**: the rules, workflows, and stages here.
+3. The files in `integrations/`.
+4. A tool's or skill's own instructions.
 
-When a tool's instructions conflict with the canon, the canon wins. Say so out loud rather than
+When a lower level conflicts with a higher one, the higher one wins. Say so out loud rather than
 silently following the tool.
 
-## Who owns each stage
+## Stages
 
-OpenSpec owns **what gets written down**. Superpowers owns **how the work is done**. The canon
-decides where they overlap. Every change has one spec, one task list, and one folder:
-`openspec/changes/<name>/`.
+Each stage is defined by what it must produce. How to produce it is up to you, unless an
+integration names a command or skill for that stage.
 
-| Stage            | Use                                                     | Result goes to                                      |
-| ---------------- | ------------------------------------------------------- | --------------------------------------------------- |
-| Explore          | Superpowers `brainstorming`                             | the change's `proposal.md` and `design.md`          |
-| Plan             | OpenSpec propose                                        | `proposal.md`, `specs/`, `design.md`, `tasks.md`    |
-| Build or adopt   | [`workflows/decide.md`](workflows/decide.md)            | `## Decisions` in the change's `design.md`          |
-| Implement        | OpenSpec apply, with Superpowers `test-driven-development` and `systematic-debugging` | code, and ticked boxes in `tasks.md` |
-| Review           | Superpowers `requesting-code-review`                    | fixes in the same change                            |
-| Prove it works   | Superpowers `verification-before-completion`            | the commands in [`checks.md`](checks.md)            |
-| Close            | OpenSpec sync and archive, then merge (Rules 3 to 5)    | `openspec/specs/` and `openspec/changes/archive/`   |
+| Stage     | Must produce                                                                    |
+| --------- | ------------------------------------------------------------------------------- |
+| Explore   | a design the user agreed to, in `proposal.md` (why, scope) and `design.md` (how) |
+| Plan      | one task list in `tasks.md`, and the required behavior in `specs/`              |
+| Decide    | build-or-adopt decisions in `design.md`, using [`workflows/decide.md`](workflows/decide.md) |
+| Implement | tested code, with each task ticked as it passes                                 |
+| Review    | findings, fixed in the same change                                              |
+| Verify    | results of the commands in [`checks.md`](checks.md) (Rule 6)                    |
+| Close     | lasting behavior recorded, the change archived, then merged (Rules 3 to 5)      |
 
-### Where this overrides Superpowers
+Every change has one design and one task list, in one folder.
 
-- **Design document:** `brainstorming` does not write to `docs/superpowers/specs/`. Its design
-  becomes the change's `proposal.md` and `design.md`, and the user approves it there.
-- **Plan:** after the design is approved, the next step is OpenSpec propose, **not**
-  `writing-plans`. `tasks.md` is the plan. Don't create `docs/superpowers/plans/`.
-- **Execution:** if the user picks `executing-plans` or `subagent-driven-development`, the plan
-  they execute is `tasks.md`, and progress is ticked there.
-- **Closing:** archive on the change's branch before merging (Rule 3), so
-  `finishing-a-development-branch` runs last.
+### When to skip stages
 
-### When to skip the pipeline
+A typo, a small obvious fix, or a question needs no change folder. Make the fix, run the checks,
+and report. Use every stage when behavior, a contract, or the architecture changes.
 
-A typo, a small obvious fix, or a question needs no OpenSpec change. Make the fix, run the
-checks, and report. Use the pipeline when behavior, a contract, or the architecture changes.
+## Where records go
 
-### When a tool is missing
-
-The canon still applies. Without Superpowers, follow the rules directly. Without OpenSpec, write
-the same files by hand in the same folder. Say which tool was missing.
-
-## Where findings go
+| Record                               | Default location                                             |
+| ------------------------------------ | ------------------------------------------------------------ |
+| The change folder                    | `docs/changes/<name>/`                                       |
+| Closed changes                       | `docs/changes/archive/`                                      |
+| Lasting required behavior            | `docs/specs/`                                                |
+| A decision and its reason            | the change's `design.md`, or `DECISIONS.md` outside a change |
+| The shape of the system              | a diagram in `docs/architecture/` (Rule 1)                   |
+| A rule about how we work             | `.canon/rules/`                                              |
+| A validation command                 | `.canon/checks.md`                                           |
+| Something the code already says      | nowhere; leave it in the code                                |
 
 Each durable finding gets one home. Everything else is discarded, not accumulated.
 
-| Finding                              | Home                                                       |
-| ------------------------------------ | ---------------------------------------------------------- |
-| Required behavior                    | `openspec/specs/`                                          |
-| A decision and its reason            | the change's `design.md`, or `DECISIONS.md` outside a change |
-| The shape of the system              | a diagram in `docs/architecture/` (Rule 1)                 |
-| A rule about how we work             | `.canon/rules/`                                            |
-| A validation command                 | `.canon/checks.md`                                         |
-| Notes for work in progress           | `openspec/changes/<name>/`                                 |
-| Something the code already says      | nowhere; leave it in the code                              |
+## Integrations
+
+Read every file in `integrations/` before starting a change. If there are none, the canon is all
+you need. Each file describes one tool, in four parts:
+
+- **Role**: `records` decides where things are written; `methods` decides how work is done.
+- **Stages**: the command or skill to use at each stage.
+- **Locations**: the default locations it replaces. Only a `records` integration may do this.
+- **Overrides**: the tool's own behavior to ignore so the canon holds.
+
+To combine them:
+
+- At most one `records` integration is active. It owns the change folder and the task list. If
+  you find two, stop and ask the user which one to keep.
+- A `methods` integration writes its results to the locations in effect. It never creates a
+  second design or task list.
+- If an integration is here but its tool is not available, follow the canon directly, keep the
+  same locations, and say which tool was missing.
+
+An integration never mentions another one. What they share belongs here.
 
 ## What's here
 
 - **`rules/`**: numbered rules. Each says when it applies and what to do. The index is in
   `AGENTS.md`, which loads every session.
 - **`workflows/`**: step-by-step procedures any agent can follow.
+- **`integrations/`**: one file for each optional tool this project uses.
 - **`guidelines.md`**: the reference the rules cite.
 - **`checks.md`**: this project's validation commands.
-
-`openspec/config.yaml` is a condensed copy of the canon that OpenSpec injects into its
-instructions. If the two disagree, fix the config.
 
 ## Changing the canon
 

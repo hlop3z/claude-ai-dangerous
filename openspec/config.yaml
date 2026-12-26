@@ -4,11 +4,11 @@ schema: spec-driven
 # instructions. If the two disagree, fix this file.
 
 context: |
-  Read .canon/README.md first. It outranks tool and skill instructions, and says who owns each stage.
+  Read .canon/README.md first. It outranks tool and skill instructions, and defines each stage.
 
-  One home per change: the design and the task list live in this change's folder. Never create
-  docs/superpowers/. If a design was already agreed in brainstorming, carry it into proposal.md
-  and design.md instead of starting over.
+  One home per change: the design and the task list live in this change's folder, and nowhere
+  else. If a design was already agreed, carry it into proposal.md and design.md instead of
+  starting over.
 
   Layers stay separate: specs say WHAT (observable behavior, no tech names), design says HOW
   (structure and tool choices), tasks and code DO it.
@@ -47,7 +47,7 @@ rules:
 operations:
   apply:
     guidance:
-      - "Use Superpowers test-driven-development for each task and systematic-debugging for unexpected failures, when available."
+      - "Work test first, and find the root cause of an unexpected failure before fixing it. Use the methods named in .canon/integrations/, if any."
       - "Tick tasks in tasks.md as they pass. Don't keep a second task list."
       - "Before saying it is done, request a code review and run the commands in .canon/checks.md. Report what could not run as unverified."
   archive:

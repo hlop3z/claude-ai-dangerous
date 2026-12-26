@@ -1,0 +1,138 @@
+#!/bin/sh
+# Test install.sh against throwaway projects. The cases are independent and run in parallel.
+set -eu
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+# A copy of the toolkit for each case, so update tests can change theirs.
+make_kit() {
+  mkdir -p "$KIT/openspec"
+  cp -R "$ROOT/.canon" "$ROOT/templates" "$ROOT/AGENTS.md" "$ROOT/CLAUDE.md" "$ROOT/install.sh" "$KIT/"
+  cp "$ROOT/openspec/config.yaml" "$KIT/openspec/"
+}
+
+OPENSPEC=.canon/integrations/openspec.md
+SUPERPOWERS=.canon/integrations/superpowers.md
+
+check() {
+  what=$1
+  shift
+  if "$@"; then echo "ok: $what"; else echo "FAIL: $what"; FAILED=1; fi
+}
+has() { [ -f "$P/$1" ]; }
+lacks() { [ ! -e "$P/$1" ]; }
+contains() { grep -qF -- "$2" "$P/$1"; }
+printed() { grep -qF -- "$1" "$OUT"; }
+install() { (cd "$P" && sh "$KIT/install.sh" "$@") >"$OUT" 2>&1; }
+refuses() { ! install "$@"; }
+commit() {
+  git -C "$P" add -A 2>/dev/null
+  git -C "$P" -c user.name=test -c user.email=test@example.invalid commit -qm "$1"
+}
+
+case_core() {
+  check "core: installs" install
+  check "core: has the canon" has .canon/README.md
+  check "core: checks come from the template" cmp -s "$KIT/templates/checks.md" "$P/.canon/checks.md"
+  check "core: no openspec integration" lacks $OPENSPEC
+  check "core: no superpowers integration" lacks $SUPERPOWERS
+  check "core: no openspec folder" lacks openspec
+}
+
+case_openspec() {
+  check "openspec: installs" install --with openspec
+  check "openspec: has its integration" has $OPENSPEC
+  check "openspec: has its config" has openspec/config.yaml
+  check "openspec: no superpowers integration" lacks $SUPERPOWERS
+}
+
+case_superpowers() {
+  check "superpowers: installs" install --with superpowers
+  check "superpowers: has its integration" has $SUPERPOWERS
+  check "superpowers: no openspec integration" lacks $OPENSPEC
+  check "superpowers: no openspec folder" lacks openspec
+}
+
+case_both() {
+  check "both: installs" install --with openspec,superpowers
+  check "both: has openspec" has $OPENSPEC
+  check "both: has superpowers" has $SUPERPOWERS
+}
+
+case_unknown() {
+  check "unknown: refused" refuses --with openspec,nope
+  check "unknown: nothing written" lacks .canon
+  check "unknown: no AGENTS.md" lacks AGENTS.md
+  check "no name: refused" refuses --with
+  check "path as a name: refused" refuses --with ../README
+}
+
+case_update() {
+  install --with superpowers || true
+  echo "my own check" >>"$P/.canon/checks.md"
+  echo "my own instruction" >>"$P/AGENTS.md"
+  echo "my own rule" >"$P/.canon/rules/99-mine.md"
+  check "update: refused with uncommitted files" refuses --update
+  commit "install"
+  for file in .canon/README.md $OPENSPEC $SUPERPOWERS templates/checks.md; do
+    echo "toolkit change" >>"$KIT/$file"
+  done
+  sed 's/^## How to work here/## How to work here, changed/' "$KIT/AGENTS.md" >"$OUT.agents"
+  cp "$OUT.agents" "$KIT/AGENTS.md"
+  check "update: runs" install --update
+  check "update: refreshes the core" contains .canon/README.md "toolkit change"
+  check "update: refreshes the installed integration" contains $SUPERPOWERS "toolkit change"
+  check "update: adds no other integration" lacks $OPENSPEC
+  check "update: refreshes the AGENTS.md block" contains AGENTS.md "here, changed"
+  check "update: keeps your instructions" contains AGENTS.md "my own instruction"
+  check "update: keeps your checks" contains .canon/checks.md "my own check"
+  check "update: keeps your rule" contains .canon/rules/99-mine.md "my own rule"
+  commit "update"
+  check "update: can add an integration" install --update --with openspec
+  check "update: added it" has $OPENSPEC
+}
+
+case_existing() {
+  mkdir "$P/openspec"
+  echo "my config" >"$P/openspec/config.yaml"
+  commit "existing"
+  check "records without integration: runs" install --update
+  check "records without integration: prints the command" printed "--with openspec"
+  check "records without integration: config kept" contains openspec/config.yaml "my config"
+  commit "core"
+  check "existing config: integration installs" install --with openspec
+  check "existing config: kept" contains openspec/config.yaml "my config"
+}
+
+CASES="core openspec superpowers both unknown update existing"
+
+run_case() {
+  FAILED=0
+  P="$TMP/$1/project"
+  KIT="$TMP/$1/kit"
+  OUT="$TMP/$1/out"
+  mkdir -p "$P"
+  make_kit
+  git -C "$P" init -q
+  "case_$1"
+  [ "$FAILED" = 0 ]
+}
+
+for name in $CASES; do
+  mkdir "$TMP/$name"
+  (
+    status=0
+    (set -e; run_case "$name") || status=$?
+    echo "$status" >"$TMP/$name/status"
+  ) >"$TMP/$name/log" 2>&1 &
+done
+wait
+
+BAD=""
+for name in $CASES; do
+  cat "$TMP/$name/log"
+  [ "$(cat "$TMP/$name/status")" = 0 ] || BAD="$BAD $name"
+done
+[ -z "$BAD" ] || { echo "FAILED cases:$BAD"; exit 1; }
+echo "all installer tests passed"

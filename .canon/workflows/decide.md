@@ -9,8 +9,8 @@ The hierarchy, scoring rubric, hard rejects, and never-hand-roll list are in
 
 ## Steps
 
-1. **Find where to record it.** Use the active change's `openspec/changes/<name>/design.md`. With
-   no active change, use `DECISIONS.md` at the project root.
+1. **Find where to record it.** Use the active change's `design.md`. With no active change, use
+   `DECISIONS.md` at the project root.
 2. **List the critical concerns** flagged in the proposal. If there is none, propose a short list
    and confirm it with the user.
 3. **Decide each one:**
@@ -36,5 +36,5 @@ The hierarchy, scoring rubric, hard rejects, and never-hand-roll list are in
 ## Limits
 
 - Choosing to build needs an explicit one-line reason.
-- Tool names go in the decision, never in `specs/` or `openspec/config.yaml`.
+- Tool names go in the decision, never in `specs/`.
 - This decides how, not what. If it exposes a scope problem, go back to the proposal.

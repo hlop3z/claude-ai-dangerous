@@ -1,19 +1,20 @@
 <!-- canon:start - managed by the toolkit; put project instructions outside this block -->
 ## How to work here
 
-`.canon/` holds this project's rules. They come before the instructions of any tool or skill,
-including OpenSpec and Superpowers. Before starting a change, read
-[`.canon/README.md`](.canon/README.md): it says which tool owns each stage.
+`.canon/` holds this project's rules. They come before the instructions of any tool or skill.
+Before starting a change, read [`.canon/README.md`](.canon/README.md) and every file in
+`.canon/integrations/`, if there are any: they say which tool to use at each stage.
 
-1. **Explore** with Superpowers `brainstorming`.
-2. **Plan** with OpenSpec propose. This replaces Superpowers `writing-plans`.
+1. **Explore** the problem and agree on a design with the user.
+2. **Plan** the required behavior and one task list.
 3. **Decide** build or adopt with [`.canon/workflows/decide.md`](.canon/workflows/decide.md).
-4. **Implement** with OpenSpec apply, using Superpowers for tests, debugging, and review.
-5. **Verify** with the commands in [`.canon/checks.md`](.canon/checks.md).
-6. **Close** with OpenSpec sync and archive, then merge.
+4. **Implement** test first, ticking tasks as they pass.
+5. **Review** the change and fix what you find.
+6. **Verify** with the commands in [`.canon/checks.md`](.canon/checks.md).
+7. **Close**: record lasting behavior, archive the change, then merge.
 
-Each change has one design and one task list, both in `openspec/changes/<name>/`. Never create
-`docs/superpowers/`. Small, obvious fixes skip steps 1 to 3 and 6.
+Each change has one design and one task list, in one folder. Small, obvious fixes skip steps 1 to
+3 and 7.
 
 ### Rules
 

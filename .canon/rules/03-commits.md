@@ -1,6 +1,6 @@
 # Rule 3 — Commit in logical batches (Conventional Commits)
 
-**Trigger:** after any task or OpenSpec operation that creates or significantly modifies files.
+**Trigger:** after any task that creates or significantly modifies files.
 
 Do the whole cycle unprompted — the user tracks progress through branches, not by running git.
 
@@ -8,8 +8,8 @@ Do the whole cycle unprompted — the user tracks progress through branches, not
 
 Work happens on a per-change branch so each change is trackable:
 
-apply → **commit** the implementation → sync → archive → **commit** the sync/archive delta →
-**merge the branch into `main`**.
+implement → **commit** the implementation → record lasting behavior and archive the change →
+**commit** those records → **merge the branch into `main`**.
 
 Fold into `main` only after archive. Merging is a review, not a text operation — Rule 4.
 

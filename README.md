@@ -1,37 +1,48 @@
 # AI Agent Toolkit
 
 A small set of rules, the **canon**, that makes AI coding agents work the same way in every
-project. It connects two existing tools instead of replacing them:
+project. It is plain Markdown, works on its own, and suits Claude Code, Codex, OpenCode, and other
+agents that read `AGENTS.md`.
 
-- [OpenSpec](https://github.com/Fission-AI/OpenSpec) keeps the specs, designs, and task lists.
-- [Superpowers](https://github.com/obra/superpowers) supplies the working methods:
-  brainstorming, testing, debugging, and review.
+The canon says what each stage of a change must produce. Optional integrations connect the tools
+that help you do it, and each has one job:
 
-The two overlap, so the canon says which one owns each stage. It is plain Markdown and YAML, and
-works with Claude Code, Codex, OpenCode, and other agents that read `AGENTS.md`.
+| Integration                                        | Its job                                                 |
+| -------------------------------------------------- | ------------------------------------------------------- |
+| [OpenSpec](https://github.com/Fission-AI/OpenSpec) | where specs, designs, and task lists are recorded       |
+| [Superpowers](https://github.com/obra/superpowers) | how work is done: brainstorming, testing, debugging, review |
+
+Use neither, one, or both. With both, there is still one design and one task list per change.
+See [how the parts fit together](docs/architecture/overview.md).
 
 ## Install
 
-1. Install [OpenSpec](https://github.com/Fission-AI/OpenSpec) 2 or later (needs Node 22.20+):
+In your project, install the canon alone:
 
-   ```sh
-   npm install -g @fission-ai/openspec@latest
-   ```
+```sh
+curl -sSL https://raw.githubusercontent.com/hlop3z/claude-ai-dangerous/main/install.sh | sh
+```
 
-2. Install [Superpowers](https://github.com/obra/superpowers#installation) in each agent you use.
+Or with integrations:
 
-3. In your project, add the canon and then set up OpenSpec:
+```sh
+curl -sSL https://raw.githubusercontent.com/hlop3z/claude-ai-dangerous/main/install.sh | sh -s -- --with openspec,superpowers
+```
 
-   ```sh
-   curl -sSL https://raw.githubusercontent.com/hlop3z/claude-ai-dangerous/main/install.sh | sh
-   openspec init --scope project --tools claude,codex,opencode
-   ```
+Then fill in `.canon/checks.md` with your project's test and build commands. From a local
+checkout, run `sh /path/to/this-repo/install.sh` inside your project instead.
 
-   Without `--scope project`, OpenSpec installs its skills in your home folder, for every project.
+The integrations are instructions only. Install the tools themselves too:
 
-4. Fill in `.canon/checks.md` with your project's test and build commands.
+- **OpenSpec** 2 or later (needs Node 22.20+). Without `--scope project`, it installs its skills
+  in your home folder, for every project.
 
-From a local checkout, run `sh /path/to/this-repo/install.sh` inside your project instead.
+  ```sh
+  npm install -g @fission-ai/openspec@latest
+  openspec init --scope project --tools claude,codex,opencode
+  ```
+
+- **Superpowers**, in [each agent you use](https://github.com/obra/superpowers#installation).
 
 ## Update
 
@@ -42,17 +53,21 @@ curl -sSL https://raw.githubusercontent.com/hlop3z/claude-ai-dangerous/main/inst
 git diff
 ```
 
+This refreshes the canon and the integrations you already have. If your project was set up
+before integrations existed, add `--with openspec,superpowers` once to keep using those tools.
+
+To remove an integration, delete its file from `.canon/integrations/`.
+
 ## What gets installed
 
-| File                   | Purpose                                     | On update                       |
-| ---------------------- | ------------------------------------------- | ------------------------------- |
-| `.canon/README.md`     | Precedence, and who owns each stage         | replaced                        |
-| `.canon/rules/`        | The numbered rules                          | replaced; your own rules stay   |
-| `.canon/workflows/`    | Procedures, such as build or adopt          | replaced; your own files stay   |
-| `.canon/guidelines.md` | Reference the rules cite                    | replaced                        |
-| `AGENTS.md`            | Entry point, with an index of the rules     | only the marked block           |
-| `CLAUDE.md`            | Points Claude Code to `AGENTS.md`           | kept                            |
-| `.canon/checks.md`     | Your validation commands                    | kept                            |
-| `openspec/config.yaml` | Condensed canon that OpenSpec injects       | kept                            |
-
-Start with [`.canon/README.md`](.canon/README.md) to see how the pieces fit together.
+| File                   | Purpose                                     | On update                     |
+| ---------------------- | ------------------------------------------- | ----------------------------- |
+| `.canon/README.md`     | Precedence, stages, and where records go    | replaced                      |
+| `.canon/rules/`        | The numbered rules                          | replaced; your own rules stay |
+| `.canon/workflows/`    | Procedures, such as build or adopt          | replaced; your own files stay |
+| `.canon/guidelines.md` | Reference the rules cite                    | replaced                      |
+| `.canon/integrations/` | The integrations you asked for              | replaced; your own files stay |
+| `AGENTS.md`            | Entry point, with an index of the rules     | only the marked block         |
+| `CLAUDE.md`            | Points Claude Code to `AGENTS.md`           | kept                          |
+| `.canon/checks.md`     | Your validation commands                    | kept                          |
+| `openspec/config.yaml` | Condensed canon; only with OpenSpec         | kept                          |
