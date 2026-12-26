@@ -5,7 +5,7 @@ set -eu
 REPO_URL="https://github.com/hlop3z/claude-ai-dangerous.git"
 
 # Owned by the toolkit: refreshed by --update.
-MANAGED=".canon/README.md .canon/rules .canon/workflows"
+MANAGED=".canon/README.md .canon/rules .canon/workflows .canon/scripts"
 # Owned by the project once created: never overwritten.
 SEEDED="CLAUDE.md .canon/checks.md"
 

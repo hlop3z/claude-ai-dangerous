@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 LOGS="$(mktemp -d)"
 trap 'rm -rf "$LOGS"' EXIT
 
-CHECKS="check-core test-install"
+CHECKS="check-core test-install check-markdown"
 for name in $CHECKS; do
   (
     status=0

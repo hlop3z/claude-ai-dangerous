@@ -4,12 +4,12 @@
 
 ## Stages
 
-| Stage     | Use                                                                     |
-| --------- | ----------------------------------------------------------------------- |
+| Stage     | Use                                                                             |
+| --------- | ------------------------------------------------------------------------------- |
 | Plan      | OpenSpec propose. If a design is already agreed, carry it in; don't start over. |
-| Implement | OpenSpec apply, ticking `tasks.md`                                      |
-| Verify    | `openspec validate --all --strict`, as well as the project's own checks |
-| Close     | OpenSpec sync, then archive, on the change's branch before merging      |
+| Implement | OpenSpec apply, ticking `tasks.md`                                              |
+| Verify    | `openspec validate --all --strict`, as well as the project's own checks         |
+| Close     | OpenSpec sync, then archive, on the change's branch before merging              |
 
 ## Locations
 

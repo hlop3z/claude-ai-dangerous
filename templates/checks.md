@@ -13,7 +13,8 @@ Use one command that runs everything, such as a `package.json` script, a `make` 
 or a small script. Have it run checks at the same time when they don't share files, ports, or a
 database, and fail if any of them fails.
 
-It should cover the formatter, linter, type checker, unit tests, integration tests, and build.
-List any it doesn't cover here, and report them as **unverified**:
+It should cover the formatter, linter, type checker, unit tests, integration tests, and build. For
+Markdown, include `sh .canon/scripts/format-markdown.sh --all --check`. List any it doesn't cover
+here, and report them as **unverified**:
 
 - everything, until the command is filled in

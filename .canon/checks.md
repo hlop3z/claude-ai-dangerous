@@ -10,5 +10,7 @@ It runs these at the same time:
 
 - **Core separation:** `scripts/check-core.sh`
 - **Installer tests:** `scripts/test-install.sh`
+- **Markdown format:** `scripts/check-markdown.sh`. To fix it, run
+  `sh .canon/scripts/format-markdown.sh`.
 
-Not yet defined, so report as **unverified**: formatter, linter.
+Not yet defined, so report as **unverified**: shell formatter, linter.

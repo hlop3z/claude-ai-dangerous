@@ -8,9 +8,9 @@ The process matches the size of the change. Small fixes and normal features need
 large changes go through stages, each with a result to produce. Optional integrations connect the tools
 that help with large changes, and each has one job:
 
-| Integration                                        | Its job                                                 |
-| -------------------------------------------------- | ------------------------------------------------------- |
-| [OpenSpec](https://github.com/Fission-AI/OpenSpec) | where specs, designs, and task lists are recorded       |
+| Integration                                        | Its job                                                     |
+| -------------------------------------------------- | ----------------------------------------------------------- |
+| [OpenSpec](https://github.com/Fission-AI/OpenSpec) | where specs, designs, and task lists are recorded           |
 | [Superpowers](https://github.com/obra/superpowers) | how work is done: brainstorming, testing, debugging, review |
 
 Use neither, one, or both. With both, there is still one design and one task list per large change.
@@ -72,15 +72,16 @@ To remove an integration, delete its file from `.canon/integrations/`.
 
 ## What gets installed
 
-| File                   | Purpose                                     | On update                     |
-| ---------------------- | ------------------------------------------- | ----------------------------- |
+| File                   | Purpose                                        | On update                     |
+| ---------------------- | ---------------------------------------------- | ----------------------------- |
 | `.canon/README.md`     | Stages and record locations, for large changes | replaced                      |
-| `.canon/rules/`        | Rules that apply only sometimes             | replaced; your own rules stay |
-| `.canon/workflows/`    | Procedures, such as build or adopt          | replaced; your own files stay |
-| `.canon/integrations/` | The integrations you asked for              | replaced; your own files stay |
-| `AGENTS.md`            | Sizing, the everyday rules, and an index    | only the marked block         |
-| `CLAUDE.md`            | Points Claude Code to `AGENTS.md`           | kept                          |
-| `.canon/checks.md`     | Your validation command                     | kept                          |
-| `openspec/config.yaml` | Points OpenSpec to the canon; only with it  | kept                          |
+| `.canon/rules/`        | Rules that apply only sometimes                | replaced; your own rules stay |
+| `.canon/workflows/`    | Procedures, such as build or adopt             | replaced; your own files stay |
+| `.canon/scripts/`      | Markdown formatter (Prettier; needs Node.js)   | replaced; your own files stay |
+| `.canon/integrations/` | The integrations you asked for                 | replaced; your own files stay |
+| `AGENTS.md`            | Sizing, the everyday rules, and an index       | only the marked block         |
+| `CLAUDE.md`            | Points Claude Code to `AGENTS.md`              | kept                          |
+| `.canon/checks.md`     | Your validation command                        | kept                          |
+| `openspec/config.yaml` | Points OpenSpec to the canon; only with it     | kept                          |
 
 To change the canon or add an integration, see [`docs/authoring.md`](docs/authoring.md).

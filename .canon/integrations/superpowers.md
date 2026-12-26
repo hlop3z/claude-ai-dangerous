@@ -4,14 +4,14 @@
 
 ## Stages
 
-| Stage     | Use                                                            |
-| --------- | -------------------------------------------------------------- |
-| Explore   | `brainstorming`                                                |
-| Plan      | `writing-plans`, only when no `records` integration is active  |
+| Stage     | Use                                                                                     |
+| --------- | --------------------------------------------------------------------------------------- |
+| Explore   | `brainstorming`                                                                         |
+| Plan      | `writing-plans`, only when no `records` integration is active                           |
 | Implement | `test-driven-development`, and `systematic-debugging` when something fails unexpectedly |
-| Review    | `requesting-code-review`                                       |
-| Verify    | `verification-before-completion`                               |
-| Close     | `finishing-a-development-branch`, after the change is archived |
+| Review    | `requesting-code-review`                                                                |
+| Verify    | `verification-before-completion`                                                        |
+| Close     | `finishing-a-development-branch`, after the change is archived                          |
 
 ## Locations
 

@@ -112,7 +112,39 @@ case_existing() {
   check "existing config: kept" contains openspec/config.yaml "my config"
 }
 
-CASES="core openspec superpowers both unknown update existing"
+# A stand-in for npx prints the files it is given, so this needs no network.
+case_format() {
+  install || true
+  mkdir -p "$P/bin" "$P/docs" "$P/dist"
+  printf '#!/bin/sh\nfor a in "$@"; do echo "got:$a"; done\n' >"$P/bin/npx"
+  chmod +x "$P/bin/npx"
+  echo "ignored.md" >"$P/.gitignore"
+  echo a >"$P/same.md"
+  echo a >"$P/docs/edited one.md"
+  echo a >"$P/dist/built.md"
+  echo a >"$TMP/format/outside.md"
+  commit "files"
+  echo b >>"$P/docs/edited one.md"
+  echo b >"$P/new.md"
+  echo b >"$P/staged.md"
+  echo b >"$P/ignored.md"
+  git -C "$P" add staged.md
+  format() { (cd / && PATH="$P/bin:$PATH" sh "$P/.canon/scripts/format-markdown.sh" "$@") >"$OUT" 2>&1; }
+  omitted() { ! printed "$1"; }
+  check "format: runs" format
+  check "format: takes an edited file" printed "got:docs/edited one.md"
+  check "format: takes a new file" printed "got:new.md"
+  check "format: takes a staged file" printed "got:staged.md"
+  check "format: skips unchanged files" omitted "same.md"
+  check "format: skips ignored files" omitted "ignored.md"
+  check "format: checks everything" format --all --check
+  check "format: check doesn't write" omitted "got:--write"
+  check "format: all takes unchanged files" printed "got:same.md"
+  check "format: all skips build output" omitted "built.md"
+  check "format: never leaves the project" omitted "outside.md"
+}
+
+CASES="format core openspec superpowers both unknown update existing"
 
 run_case() {
   FAILED=0
