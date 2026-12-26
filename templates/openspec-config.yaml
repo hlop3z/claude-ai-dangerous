@@ -31,4 +31,4 @@ operations:
       - "Follow the canon's Implement, Review, and Verify stages. Tick tasks in tasks.md as they pass."
   archive:
     guidance:
-      - "Archive on the change's branch, commit, then merge (Rule 3)."
+      - "Archive on the change's branch and commit. Merge only when the user asks (Rule 3)."

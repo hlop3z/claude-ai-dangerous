@@ -18,7 +18,7 @@ How to produce each result is up to you, unless an integration names a command o
 | Implement | tested code, test first, with each task ticked as it passes                      |
 | Review    | findings, fixed in the same change                                               |
 | Verify    | results of [`checks.md`](checks.md) (Rule 6)                                     |
-| Close     | lasting behavior recorded, the change archived, then merged (Rule 3)             |
+| Close     | lasting behavior recorded, the change archived and committed; merged when asked (Rule 3) |
 
 Every change has one design and one task list, in one folder.
 

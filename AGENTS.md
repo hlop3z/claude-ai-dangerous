@@ -31,7 +31,7 @@ grows, move it up a size and say so.
 | File                                          | When                                                                             |
 | --------------------------------------------- | -------------------------------------------------------------------------------- |
 | [Rule 2](.canon/rules/02-architecture.md)     | code touches an external system, or a new system: pure core, adapters at the edges |
-| [Rule 3](.canon/rules/03-commits.md)          | finishing a multi-file task, or merging: commit by intent, no AI attribution      |
+| [Rule 3](.canon/rules/03-commits.md)          | finishing a multi-file task, or merging: commit on a branch, merge only when asked, no AI attribution |
 | [Rule 9](.canon/rules/09-data.md)             | defining schemas, IDs, constants, or config: global standards, each value once    |
 | [Decide](.canon/workflows/decide.md)          | adding a dependency, building what a mature tool may already do, or anything critical to security, correctness, or reliability |
 

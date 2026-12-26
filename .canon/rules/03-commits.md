@@ -1,12 +1,12 @@
-# Rule 3: Commit by intent, review every merge
+# Rule 3: Commit by intent, merge when asked
 
 **Trigger:** finishing a task that changes several files, or merging a branch.
 
-Do the whole cycle unprompted, on one branch per change:
+Work on one branch per change, and commit without being asked. Then stop, and report the branch and
+what you checked. **Merge or push only when the user asks.** If they ask you to work directly on
+`main`, commit there.
 
-implement → **commit** → **merge into `main`** → clean up.
-
-A large change also records lasting behavior and archives its folder, in a commit before the merge.
+A large change also records lasting behavior and archives its folder, in a commit on its branch.
 
 ## Commit
 
@@ -16,7 +16,7 @@ A large change also records lasting behavior and archives its folder, in a commi
 - **No AI attribution**, in commits, merges, or pull requests: no `Co-Authored-By`, no
   "Generated with". The author is the user.
 
-## Merge
+## Merge, when asked
 
 A merge without conflicts is not proof of a correct one, and you are the reviewer.
 
