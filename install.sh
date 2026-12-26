@@ -109,10 +109,11 @@ copy() {
   cp "$(source_of "$1")" "$DEST/$1"
 }
 
-# The toolkit's own checks.md is about the toolkit, so projects start from a template.
+# These start from a template, because the toolkit's own copy differs or doesn't exist.
 source_of() {
   case "$1" in
     .canon/checks.md) echo "$SRC/templates/checks.md" ;;
+    openspec/config.yaml) echo "$SRC/templates/openspec-config.yaml" ;;
     *) echo "$SRC/$1" ;;
   esac
 }

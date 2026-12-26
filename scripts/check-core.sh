@@ -25,7 +25,7 @@ core="$(find .canon -type f ! -path '.canon/integrations/*')"
 # shellcheck disable=SC2086 # core paths have no spaces
 reject "the core names an optional tool" "$OPENSPEC|$SUPERPOWERS" $core AGENTS.md templates/checks.md
 reject "the openspec integration names another tool" "$SUPERPOWERS" \
-  .canon/integrations/openspec.md openspec/config.yaml
+  .canon/integrations/openspec.md templates/openspec-config.yaml
 reject "the superpowers integration names another tool" "$OPENSPEC" \
   .canon/integrations/superpowers.md
 

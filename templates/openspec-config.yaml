@@ -1,0 +1,34 @@
+schema: spec-driven
+
+# OpenSpec adds this file to its instructions. The canon in .canon/ is the source of truth, so
+# this only points to it and adds what is specific to each OpenSpec document.
+
+context: |
+  Before writing, read .canon/README.md, every file in .canon/integrations/, and the rules in
+  .canon/rules/ whose triggers apply. They outrank tool and skill instructions.
+
+  The design and the task list live in this change's folder, and nowhere else. If a design was
+  already agreed, carry it into proposal.md and design.md instead of starting over.
+
+rules:
+  proposal:
+    - "Cover why and scope: outcomes, not mechanisms or tools."
+    - "Name each concern critical to correctness, security, or reliability."
+  specs:
+    - "Describe observable behavior only. No language, framework, or vendor names."
+    - "Use MUST, SHOULD, and MAY. Every requirement has a WHEN/THEN scenario."
+  design:
+    - "Describe one design. Don't leave competing options open."
+    - "Record build-or-adopt decisions under a Decisions heading, using .canon/workflows/decide.md."
+  tasks:
+    - "This is the only plan. Make each task small enough to test and review on its own."
+    - "Start each behavior with its failing test."
+    - "End with a task that runs every command in .canon/checks.md."
+
+operations:
+  apply:
+    guidance:
+      - "Follow the canon's Implement, Review, and Verify stages. Tick tasks in tasks.md as they pass."
+  archive:
+    guidance:
+      - "Archive on the change's branch, commit, then merge (Rule 3)."

@@ -7,9 +7,8 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 # A copy of the toolkit for each case, so update tests can change theirs.
 make_kit() {
-  mkdir -p "$KIT/openspec"
+  mkdir -p "$KIT"
   cp -R "$ROOT/.canon" "$ROOT/templates" "$ROOT/AGENTS.md" "$ROOT/CLAUDE.md" "$ROOT/install.sh" "$KIT/"
-  cp "$ROOT/openspec/config.yaml" "$KIT/openspec/"
 }
 
 OPENSPEC=.canon/integrations/openspec.md
@@ -43,7 +42,8 @@ case_core() {
 case_openspec() {
   check "openspec: installs" install --with openspec
   check "openspec: has its integration" has $OPENSPEC
-  check "openspec: has its config" has openspec/config.yaml
+  check "openspec: config comes from the template" cmp -s "$KIT/templates/openspec-config.yaml" "$P/openspec/config.yaml"
+  check "openspec: has AGENTS.md" has AGENTS.md
   check "openspec: no superpowers integration" lacks $SUPERPOWERS
 }
 
