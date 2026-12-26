@@ -14,6 +14,8 @@ make_kit() {
 
 OPENSPEC=.canon/integrations/openspec.md
 SUPERPOWERS=.canon/integrations/superpowers.md
+# The one definition of the address is in install.sh.
+REPO_URL="$(sed -n 's/^REPO_URL="\(.*\)"$/\1/p' "$ROOT/install.sh")"
 
 check() {
   what=$1
@@ -128,7 +130,7 @@ case_piped() {
     (
       cd "$P"
       export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="url.$url.insteadOf"
-      export GIT_CONFIG_VALUE_0="https://github.com/hlop3z/claude-ai-dangerous.git"
+      export GIT_CONFIG_VALUE_0="$REPO_URL"
       sh -s -- "$@" <"$KIT/install.sh"
     ) >"$OUT" 2>&1
   }
@@ -157,6 +159,15 @@ case_version() {
   echo "not committed" >>"$KIT/.canon/README.md"
   check "version: update from an edited toolkit" install --update --force
   check "version: says it was edited" contains .canon/VERSION "modified"
+}
+
+# The README can't read the address, so its copies are compared.
+case_readme() {
+  repo="${REPO_URL#https://github.com/}"
+  grep -oE 'githubusercontent\.com/[^/]+/[^/]+/main/install\.sh|github\.com/[^/]+/[^/]+/commits' "$ROOT/README.md" >"$OUT"
+  check "readme: has the install commands" printed "/install.sh"
+  only_ours() { ! grep -vF "/${repo%.git}/" "$OUT"; }
+  check "readme: every address matches install.sh" only_ours
 }
 
 case_prune() {
@@ -214,7 +225,7 @@ case_format() {
   check "format: AGENTS.md block opts out of Prettier" contains AGENTS.md "<!-- prettier-ignore-start -->"
 }
 
-CASES="format core openspec superpowers both unknown update existing piped prune version"
+CASES="format core openspec superpowers both unknown update existing piped prune version readme"
 
 run_case() {
   FAILED=0
