@@ -60,3 +60,7 @@ An update MUST refresh the core and the installed integrations, and MUST keep pr
 - **WHEN** an update finds a tool's records but not its integration
 - **THEN** it prints the command that adds the integration
 
+
+#### Scenario: Project has files the toolkit retired
+- **WHEN** an update finds files that an earlier toolkit version installed and this one dropped
+- **THEN** it names each file as safe to delete, and does not delete it

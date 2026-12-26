@@ -5,9 +5,14 @@ set -eu
 REPO_URL="https://github.com/hlop3z/claude-ai-dangerous.git"
 
 # Owned by the toolkit: refreshed by --update.
-MANAGED=".canon/README.md .canon/guidelines.md .canon/rules .canon/workflows"
+MANAGED=".canon/README.md .canon/rules .canon/workflows"
 # Owned by the project once created: never overwritten.
 SEEDED="CLAUDE.md .canon/checks.md"
+
+# Dropped by the toolkit. Reported, never deleted, because a project may still use them.
+RETIRED=".canon/guidelines.md .canon/rules/01-diagrams.md .canon/rules/04-merges.md
+.canon/rules/05-cleanup.md .canon/rules/09-standards.md .canon/rules/10-system-shape.md
+.canon/rules/11-object-registry.md"
 
 START="<!-- canon:start"
 END="<!-- canon:end -->"
@@ -123,10 +128,15 @@ for path in $MANAGED; do
       log "updated $file"
     fi
   done <"$WORK/files"
-  # Could be a project's own rule or one the toolkit dropped, so only report it.
+  # Probably the project's own, so only report it.
   (cd "$DEST" && find "$path" -type f) | while IFS= read -r file; do
+    case "$(echo $RETIRED) " in *"$file "*) continue ;; esac
     [ -e "$SRC/$file" ] || log "not from the toolkit, kept: $file"
   done
+done
+
+for file in $RETIRED; do
+  [ ! -e "$DEST/$file" ] || log "retired, safe to delete if you don't use it: $file"
 done
 
 for file in $SEEDED; do
