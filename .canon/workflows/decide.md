@@ -1,8 +1,8 @@
 # Decide: build or adopt
 
-**Use when** a change needs something critical to correctness, security, or reliability, or
-before building anything a mature tool might already do. Run it after the design is agreed and
-before implementation.
+**Use when** a change adds a dependency, needs something critical to correctness, security, or
+reliability, or would build what a mature tool might already do. Run it before implementation.
+Skip it when the project has already decided.
 
 ## Order of preference
 
@@ -22,14 +22,13 @@ these, decide which tool, not whether to use one.
 
 ## Steps
 
-1. **List the critical concerns** in the proposal. If there are none, suggest a short list and
-   confirm it with the user.
+1. **Name the concern** to decide. In a large change, list them all in the proposal.
 2. **Search the web** for current, maintained options. Don't rely on memory.
 3. **Present at most three**, one line of trade-offs each, and recommend one. Weigh fit,
    maintenance, security history, and upkeep, not just the first build.
 4. **Wait for the user to choose.** Until then the decision is `draft`.
 5. **Record it** under `## Decisions` in the change's `design.md`, or in `DECISIONS.md` when there
-   is no active change:
+   is no change folder:
 
    ```markdown
    ### Decision: <concern>: <Rent|Adopt|Extend|Fork|Build> <tool or "hand-written">

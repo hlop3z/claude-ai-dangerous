@@ -4,22 +4,23 @@ A small set of rules, the **canon**, that makes AI coding agents work the same w
 project. It is plain Markdown, works on its own, and suits Claude Code, Codex, OpenCode, and other
 agents that read `AGENTS.md`.
 
-The canon says what each stage of a change must produce. Optional integrations connect the tools
-that help you do it, and each has one job:
+The process matches the size of the change. Small fixes and normal features need no documents;
+large changes go through stages, each with a result to produce. Optional integrations connect the tools
+that help with large changes, and each has one job:
 
 | Integration                                        | Its job                                                 |
 | -------------------------------------------------- | ------------------------------------------------------- |
 | [OpenSpec](https://github.com/Fission-AI/OpenSpec) | where specs, designs, and task lists are recorded       |
 | [Superpowers](https://github.com/obra/superpowers) | how work is done: brainstorming, testing, debugging, review |
 
-Use neither, one, or both. With both, there is still one design and one task list per change.
+Use neither, one, or both. With both, there is still one design and one task list per large change.
 
 ```mermaid
 flowchart TD
     Agent[AI agent] --> Entry[AGENTS.md]
-    Entry --> Core["Canon: rules, stages, record locations"]
-    Entry --> O["OpenSpec integration: records"]
-    Entry --> S["Superpowers integration: methods"]
+    Entry --> Core["Canon: rules, and stages for large changes"]
+    Core --> O["OpenSpec integration: records"]
+    Core --> S["Superpowers integration: methods"]
     O -->|replaces default locations| Core
     S -->|writes to the locations in effect| Core
 ```
@@ -38,7 +39,7 @@ Or with integrations:
 curl -sSL https://raw.githubusercontent.com/hlop3z/claude-ai-dangerous/main/install.sh | sh -s -- --with openspec,superpowers
 ```
 
-Then fill in `.canon/checks.md` with your project's test and build commands. From a local
+Then fill in `.canon/checks.md` with the one command that runs all your project's checks. From a local
 checkout, run `sh /path/to/this-repo/install.sh` inside your project instead.
 
 The integrations are instructions only. Install the tools themselves too:
@@ -73,11 +74,13 @@ To remove an integration, delete its file from `.canon/integrations/`.
 
 | File                   | Purpose                                     | On update                     |
 | ---------------------- | ------------------------------------------- | ----------------------------- |
-| `.canon/README.md`     | Precedence, stages, and where records go    | replaced                      |
-| `.canon/rules/`        | The numbered rules                          | replaced; your own rules stay |
+| `.canon/README.md`     | Stages and record locations, for large changes | replaced                      |
+| `.canon/rules/`        | Rules that apply only sometimes             | replaced; your own rules stay |
 | `.canon/workflows/`    | Procedures, such as build or adopt          | replaced; your own files stay |
 | `.canon/integrations/` | The integrations you asked for              | replaced; your own files stay |
-| `AGENTS.md`            | Entry point, with an index of the rules     | only the marked block         |
+| `AGENTS.md`            | Sizing, the everyday rules, and an index    | only the marked block         |
 | `CLAUDE.md`            | Points Claude Code to `AGENTS.md`           | kept                          |
-| `.canon/checks.md`     | Your validation commands                    | kept                          |
+| `.canon/checks.md`     | Your validation command                     | kept                          |
 | `openspec/config.yaml` | Points OpenSpec to the canon; only with it  | kept                          |
+
+To change the canon or add an integration, see [`docs/authoring.md`](docs/authoring.md).

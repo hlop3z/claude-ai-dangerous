@@ -11,7 +11,8 @@ SEEDED="CLAUDE.md .canon/checks.md"
 
 # Dropped by the toolkit. Reported, never deleted, because a project may still use them.
 RETIRED=".canon/guidelines.md .canon/rules/01-diagrams.md .canon/rules/04-merges.md
-.canon/rules/05-cleanup.md .canon/rules/09-standards.md .canon/rules/10-system-shape.md
+.canon/rules/05-cleanup.md .canon/rules/06-validation.md .canon/rules/07-coherence.md
+.canon/rules/08-docs.md .canon/rules/09-standards.md .canon/rules/10-system-shape.md
 .canon/rules/11-object-registry.md"
 
 START="<!-- canon:start"

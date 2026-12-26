@@ -4,7 +4,7 @@ schema: spec-driven
 # this only points to it and adds what is specific to each OpenSpec document.
 
 context: |
-  Before writing, read .canon/README.md, every file in .canon/integrations/, and the rules in
+  Before writing, read AGENTS.md, .canon/README.md, every file in .canon/integrations/, and the rules in
   .canon/rules/ whose triggers apply. They outrank tool and skill instructions.
 
   The design and the task list live in this change's folder, and nowhere else. If a design was
@@ -23,7 +23,7 @@ rules:
   tasks:
     - "This is the only plan. Make each task small enough to test and review on its own."
     - "Start each behavior with its failing test."
-    - "End with a task that runs every command in .canon/checks.md."
+    - "End with a task that runs what .canon/checks.md lists."
 
 operations:
   apply:

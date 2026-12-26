@@ -4,8 +4,9 @@
 
 Do the whole cycle unprompted, on one branch per change:
 
-implement → **commit** → record lasting behavior and archive the change → **commit** →
-**merge into `main`** → clean up.
+implement → **commit** → **merge into `main`** → clean up.
+
+A large change also records lasting behavior and archives its folder, in a commit before the merge.
 
 ## Commit
 
