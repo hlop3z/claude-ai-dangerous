@@ -9,7 +9,7 @@ MANAGED=".canon/README.md .canon/rules .canon/workflows .canon/scripts"
 # Owned by the project once created: never overwritten.
 SEEDED="CLAUDE.md .canon/checks.md"
 
-# Dropped by the toolkit. Reported, never deleted, because a project may still use them.
+# Dropped by the toolkit. Deleted only with --prune, because a project may still use them.
 RETIRED=".canon/guidelines.md .canon/rules/01-diagrams.md .canon/rules/04-merges.md
 .canon/rules/05-cleanup.md .canon/rules/06-validation.md .canon/rules/07-coherence.md
 .canon/rules/08-docs.md .canon/rules/09-standards.md .canon/rules/10-system-shape.md
@@ -19,6 +19,7 @@ START="<!-- canon:start"
 END="<!-- canon:end -->"
 
 UPDATE=0
+PRUNE=0
 FORCE=0
 WITH=""
 DEST="$PWD"
@@ -30,13 +31,15 @@ die() { echo "[canon] ERROR: $1" >&2; exit 1; }
 
 usage() {
   cat <<EOF
-Usage: sh install.sh [--with <names>] [--update] [--force]
+Usage: sh install.sh [--with <names>] [--update [--prune]] [--force]
 
 Installs the canon into the current directory. Existing files are kept.
 
   --with <names>  Also add integrations, separated by commas: openspec,superpowers
   --update        Refresh the toolkit's own files, the integrations you have, and its
                   block in AGENTS.md. Your other files are kept.
+  --prune         With --update, also delete files the toolkit has retired, if git can
+                  restore them.
   --force         Let --update run without a clean git tree.
   -h              Show this help.
 EOF
@@ -50,12 +53,15 @@ while [ $# -gt 0 ]; do
       shift
       ;;
     --update) UPDATE=1 ;;
+    --prune) PRUNE=1 ;;
     --force) FORCE=1 ;;
     -h | --help) usage; exit 0 ;;
     *) usage >&2; die "unknown option: $1" ;;
   esac
   shift
 done
+
+[ "$PRUNE" = 0 ] || [ "$UPDATE" = 1 ] || die "--prune only works with --update."
 
 # Git is the review and the undo for an update.
 if [ "$UPDATE" = 1 ] && [ "$FORCE" = 0 ]; then
@@ -65,9 +71,10 @@ if [ "$UPDATE" = 1 ] && [ "$FORCE" = 0 ]; then
     die "uncommitted changes. Commit or stash them first, or use --force."
 fi
 
-# Use the checkout this script sits in, or clone one when piped from curl.
+# Use the checkout this script sits in, or clone one when piped from curl. Then $0 is the shell, and
+# this is the project's folder, so look for a file that only the toolkit has.
 SRC="$(cd "$(dirname "$0")" && pwd)"
-if [ ! -f "$SRC/install.sh" ] || [ ! -f "$SRC/.canon/README.md" ]; then
+if [ ! -f "$SRC/templates/checks.md" ] || [ ! -f "$SRC/.canon/README.md" ]; then
   SRC="$WORK/src"
   git clone --quiet --depth 1 "$REPO_URL" "$SRC"
 fi
@@ -119,6 +126,19 @@ source_of() {
   esac
 }
 
+is_retired() {
+  for retired in $RETIRED; do
+    [ "$1" != "$retired" ] || return 0
+  done
+  return 1
+}
+
+# True when git has this exact content, so deleting the file can be undone.
+in_git() {
+  git -C "$DEST" ls-files --error-unmatch -- "$1" >/dev/null 2>&1 &&
+    git -C "$DEST" diff --quiet HEAD -- "$1" 2>/dev/null
+}
+
 for path in $MANAGED; do
   (cd "$SRC" && find "$path" -type f) >"$WORK/files"
   while IFS= read -r file; do
@@ -132,14 +152,26 @@ for path in $MANAGED; do
   done <"$WORK/files"
   # Probably the project's own, so only report it.
   (cd "$DEST" && find "$path" -type f) | while IFS= read -r file; do
-    case "$(echo $RETIRED) " in *"$file "*) continue ;; esac
-    [ -e "$SRC/$file" ] || log "not from the toolkit, kept: $file"
+    [ -e "$SRC/$file" ] || is_retired "$file" || log "not from the toolkit, kept: $file"
   done
 done
 
+RETIRED_LEFT=0
 for file in $RETIRED; do
-  [ ! -e "$DEST/$file" ] || log "retired, safe to delete if you don't use it: $file"
+  [ -e "$DEST/$file" ] || continue
+  if [ "$PRUNE" = 0 ]; then
+    log "retired, safe to delete if you don't use it: $file"
+    RETIRED_LEFT=1
+  elif in_git "$file"; then
+    rm "$DEST/$file"
+    log "deleted retired $file"
+  else
+    log "retired, but kept because git can't restore it: $file"
+  fi
 done
+
+[ "$RETIRED_LEFT" = 0 ] ||
+  log "ACTION: agents still follow retired rules. Delete them, or run --update --prune."
 
 for file in $SEEDED; do
   if [ ! -e "$DEST/$file" ]; then

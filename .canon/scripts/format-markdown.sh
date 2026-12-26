@@ -2,6 +2,7 @@
 # Format this project's Markdown with Prettier. By default, only files changed since the last commit.
 #
 #   --all    every Markdown file git doesn't ignore
+#   --canon  include the toolkit's own files in .canon/, which an update would restore
 #   --check  report unformatted files and fail, without changing them
 set -eu
 
@@ -11,12 +12,14 @@ PRETTIER="prettier@3.10.3"
 cd "$(dirname "$0")/../.."
 
 ALL=0
+CANON=0
 MODE=--write
 for arg in "$@"; do
   case "$arg" in
     --all) ALL=1 ;;
+    --canon) CANON=1 ;;
     --check) MODE=--check ;;
-    *) echo "usage: format-markdown.sh [--all] [--check]" >&2; exit 2 ;;
+    *) echo "usage: format-markdown.sh [--all] [--canon] [--check]" >&2; exit 2 ;;
   esac
 done
 
@@ -41,6 +44,10 @@ list | sort -u | while IFS= read -r file; do
     */node_modules/* | */.venv/* | */dist/* | */.docusaurus/* | */.original-drafts/*) continue ;;
     *.md | *.mdx) ;;
     *) continue ;;
+  esac
+  case "$file" in
+    .canon/checks.md) ;;
+    .canon/*) [ "$CANON" = 1 ] || continue ;;
   esac
   [ ! -f "$file" ] || [ -L "$file" ] || printf '%s\n' "$file"
 done >"$LIST"

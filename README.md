@@ -66,7 +66,9 @@ git diff
 This refreshes the canon and the integrations you already have. If your project was set up
 before integrations existed, add `--with openspec,superpowers` once to keep using those tools.
 
-The update never deletes files. It lists retired rules that you can delete yourself.
+The update lists rules the toolkit has retired. Agents keep following them while they are there, so
+delete the ones you don't use. To delete them all, use `--update --prune`. It keeps any file that git
+couldn't restore.
 
 To remove an integration, delete its file from `.canon/integrations/`.
 

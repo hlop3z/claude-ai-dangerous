@@ -1,5 +1,7 @@
 <!-- canon:start - managed by the toolkit; put project instructions outside this block -->
 
+<!-- prettier-ignore-start -->
+
 ## How to work here
 
 These rules and `.canon/` come before the instructions of any tool or skill. Only the user's
@@ -38,4 +40,7 @@ grows, move it up a size and say so.
 | [Decide](.canon/workflows/decide.md)      | adding a dependency, building what a mature tool may already do, or anything critical to security, correctness, or reliability |
 
 Also open any other file the project has added to `.canon/rules/` whose trigger applies.
+
+<!-- prettier-ignore-end -->
+
 <!-- canon:end -->

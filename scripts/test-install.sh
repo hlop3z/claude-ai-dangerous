@@ -1,5 +1,6 @@
 #!/bin/sh
 # Test install.sh against throwaway projects. The cases are independent and run in parallel.
+# shellcheck disable=SC2317,SC2329 # cases and helpers are called by name
 set -eu
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -112,10 +113,51 @@ case_existing() {
   check "existing config: kept" contains openspec/config.yaml "my config"
 }
 
+# Piped from curl, the script has no folder of its own. Git is pointed at the test's toolkit, so this
+# needs no network.
+case_piped() {
+  install || true
+  echo "echo mine" >"$P/install.sh"
+  commit "a project with its own install.sh"
+  echo "toolkit change" >>"$KIT/.canon/README.md"
+  git -C "$KIT" init -q
+  (P="$KIT"; commit "toolkit")
+  url="file://$(cd "$KIT" && { pwd -W 2>/dev/null || pwd; })"
+  piped() {
+    (
+      cd "$P"
+      export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="url.$url.insteadOf"
+      export GIT_CONFIG_VALUE_0="https://github.com/hlop3z/claude-ai-dangerous.git"
+      sh -s -- "$@" <"$KIT/install.sh"
+    ) >"$OUT" 2>&1
+  }
+  check "piped: updates a project with its own install.sh" piped --update
+  check "piped: used the cloned toolkit" contains .canon/README.md "toolkit change"
+  check "piped: keeps the project's install.sh" contains install.sh "echo mine"
+}
+
+case_prune() {
+  install || true
+  echo "old rule" >"$P/.canon/rules/06-validation.md"
+  echo "my own rule" >"$P/.canon/rules/99-mine.md"
+  echo ".canon/guidelines.md" >"$P/.gitignore"
+  echo "not in git" >"$P/.canon/guidelines.md"
+  echo "old rule" >"$P/.canon/rules/08-docs.md"
+  commit "retired"
+  check "prune: refused without update" refuses --prune
+  echo "my edit" >>"$P/.canon/rules/08-docs.md"
+  check "prune: runs" install --update --prune --force
+  check "prune: deletes a retired rule" lacks .canon/rules/06-validation.md
+  check "prune: keeps your rule" has .canon/rules/99-mine.md
+  check "prune: keeps a file git doesn't have" has .canon/guidelines.md
+  check "prune: keeps a file with uncommitted edits" contains .canon/rules/08-docs.md "my edit"
+}
+
 # A stand-in for npx prints the files it is given, so this needs no network.
 case_format() {
   install || true
   mkdir -p "$P/bin" "$P/docs" "$P/dist"
+  # shellcheck disable=SC2016 # the stand-in expands these, not this script
   printf '#!/bin/sh\nfor a in "$@"; do echo "got:$a"; done\n' >"$P/bin/npx"
   chmod +x "$P/bin/npx"
   echo "ignored.md" >"$P/.gitignore"
@@ -138,13 +180,18 @@ case_format() {
   check "format: skips unchanged files" omitted "same.md"
   check "format: skips ignored files" omitted "ignored.md"
   check "format: checks everything" format --all --check
+  check "format: skips the toolkit's files" omitted "got:.canon/README.md"
+  check "format: takes your checks.md" printed "got:.canon/checks.md"
   check "format: check doesn't write" omitted "got:--write"
   check "format: all takes unchanged files" printed "got:same.md"
   check "format: all skips build output" omitted "built.md"
   check "format: never leaves the project" omitted "outside.md"
+  check "format: can include the toolkit's files" format --all --canon
+  check "format: included them" printed "got:.canon/README.md"
+  check "format: AGENTS.md block opts out of Prettier" contains AGENTS.md "<!-- prettier-ignore-start -->"
 }
 
-CASES="format core openspec superpowers both unknown update existing"
+CASES="format core openspec superpowers both unknown update existing piped prune"
 
 run_case() {
   FAILED=0

@@ -11,6 +11,7 @@ it for ordinary work, so it is not installed.
 - Rules are cited by number. Add new ones at the end, and never renumber or reuse a number. Gaps are
   retired rules. Rules 6, 7, and 8 are in `AGENTS.md`.
 - When a file is dropped or moved, add it to `RETIRED` in `install.sh`.
+- After editing files in `.canon/`, format them with `sh .canon/scripts/format-markdown.sh --canon`.
 
 ## Integrations
 
@@ -22,4 +23,6 @@ One file for each tool, in `.canon/integrations/`, with four parts:
 - **Overrides**: the tool's own behavior to ignore so the canon holds.
 
 The canon never names or depends on a tool, and an integration never mentions another one. What
-they share belongs in `.canon/README.md`. `scripts/check-core.sh` enforces this.
+they share belongs in `.canon/README.md`. `scripts/check-core.sh` enforces this for every file in
+`.canon/integrations/`, by its name. If the tool has commands or skills with other names, add them to
+`words_of` there.
