@@ -10,9 +10,19 @@ permissions:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
       # The same command as .canon/checks.md.
       - run: sh scripts/check.sh
+        env:
+          # Lint results are the same on every system, so only the one that ships ShellCheck needs it.
+          REQUIRE_SHELLCHECK: ${{ runner.os == 'Linux' && '1' || '' }}
