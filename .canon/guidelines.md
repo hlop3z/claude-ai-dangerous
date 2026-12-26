@@ -1,8 +1,8 @@
 # Engineering Guidelines
 
 The reference the canon cites. `.canon/rules/` says what to do and when; this file holds the
-hierarchies, rubrics, and tables those rules lean on. `openspec/config.yaml` is a condensed
-projection of both. Commands point here — they don't restate it.
+hierarchies, rubrics, and tables those rules lean on. Workflows and integrations point
+here; they don't restate it.
 
 ## Build-vs-adopt hierarchy (EDF)
 

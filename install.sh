@@ -1,5 +1,5 @@
 #!/bin/sh
-# Install or update the canon in the current directory.
+# Install or update the canon, and any integrations asked for, in the current directory.
 set -eu
 
 REPO_URL="https://github.com/hlop3z/claude-ai-dangerous.git"
@@ -7,13 +7,14 @@ REPO_URL="https://github.com/hlop3z/claude-ai-dangerous.git"
 # Owned by the toolkit: refreshed by --update.
 MANAGED=".canon/README.md .canon/guidelines.md .canon/rules .canon/workflows"
 # Owned by the project once created: never overwritten.
-SEEDED="CLAUDE.md .canon/checks.md openspec/config.yaml"
+SEEDED="CLAUDE.md .canon/checks.md"
 
 START="<!-- canon:start"
 END="<!-- canon:end -->"
 
 UPDATE=0
 FORCE=0
+WITH=""
 DEST="$PWD"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -23,19 +24,25 @@ die() { echo "[canon] ERROR: $1" >&2; exit 1; }
 
 usage() {
   cat <<EOF
-Usage: sh install.sh [--update] [--force]
+Usage: sh install.sh [--with <names>] [--update] [--force]
 
 Installs the canon into the current directory. Existing files are kept.
 
-  --update  Refresh the toolkit's own files and its block in AGENTS.md.
-            Your other files are kept, and differences are listed.
-  --force   Let --update run without a clean git tree.
-  -h        Show this help.
+  --with <names>  Also add integrations, separated by commas: openspec,superpowers
+  --update        Refresh the toolkit's own files, the integrations you have, and its
+                  block in AGENTS.md. Your other files are kept.
+  --force         Let --update run without a clean git tree.
+  -h              Show this help.
 EOF
 }
 
 while [ $# -gt 0 ]; do
   case "$1" in
+    --with)
+      [ $# -ge 2 ] && [ -n "$2" ] || die "--with needs a name, such as --with openspec"
+      WITH="$WITH $(echo "$2" | tr ',' ' ')"
+      shift
+      ;;
     --update) UPDATE=1 ;;
     --force) FORCE=1 ;;
     -h | --help) usage; exit 0 ;;
@@ -60,6 +67,25 @@ if [ ! -f "$SRC/install.sh" ] || [ ! -f "$SRC/.canon/README.md" ]; then
 fi
 [ "$SRC" != "$DEST" ] || die "run this from the project you want to install into."
 
+# Check the integration names before writing anything.
+for name in $WITH; do
+  case "$name" in
+    *[!a-z0-9-]*) die "not an integration name: $name" ;;
+  esac
+  [ -f "$SRC/.canon/integrations/$name.md" ] || die "unknown integration: $name"
+done
+
+# An update also refreshes the integrations the project already has.
+SELECTED="$WITH"
+for file in "$SRC"/.canon/integrations/*.md; do
+  name="$(basename "$file" .md)"
+  [ ! -f "$DEST/.canon/integrations/$name.md" ] || SELECTED="$SELECTED $name"
+done
+for name in $SELECTED; do
+  MANAGED="$MANAGED .canon/integrations/$name.md"
+  [ "$name" != openspec ] || SEEDED="$SEEDED openspec/config.yaml"
+done
+
 # Check AGENTS.md before writing anything.
 AGENTS="$DEST/AGENTS.md"
 HAS_BLOCK=0
@@ -75,7 +101,15 @@ fi
 
 copy() {
   mkdir -p "$(dirname "$DEST/$1")"
-  cp "$SRC/$1" "$DEST/$1"
+  cp "$(source_of "$1")" "$DEST/$1"
+}
+
+# The toolkit's own checks.md is about the toolkit, so projects start from a template.
+source_of() {
+  case "$1" in
+    .canon/checks.md) echo "$SRC/templates/checks.md" ;;
+    *) echo "$SRC/$1" ;;
+  esac
 }
 
 for path in $MANAGED; do
@@ -99,7 +133,7 @@ for file in $SEEDED; do
   if [ ! -e "$DEST/$file" ]; then
     copy "$file"
     log "added $file"
-  elif ! cmp -s "$SRC/$file" "$DEST/$file"; then
+  elif ! cmp -s "$(source_of "$file")" "$DEST/$file"; then
     log "kept your $file (differs from the toolkit's)"
   fi
 done
@@ -125,4 +159,8 @@ fi
 grep -qF "@AGENTS.md" "$DEST/CLAUDE.md" ||
   log "ACTION: add the line @AGENTS.md to your CLAUDE.md so Claude Code reads the canon."
 
-log "done. Next: openspec init"
+if [ -d "$DEST/openspec" ] && [ ! -f "$DEST/.canon/integrations/openspec.md" ]; then
+  log "ACTION: this project has an openspec folder. Run install.sh again with --with openspec."
+fi
+
+log "done. Next: fill in .canon/checks.md"
